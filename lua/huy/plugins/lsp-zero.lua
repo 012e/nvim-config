@@ -10,6 +10,10 @@ return function()
 	local lsp = require('lsp-zero')
 	lsp.preset('lsp-compe')
 	lsp.nvim_workspace()
+	lsp.set_preferences ({
+		sign_icons = {}
+	})
+
 	-- Remap lsp keys {{{
 	lsp.on_attach(function(client, bufnr)
 		local map = function(mode, lhs, rhs)
@@ -19,6 +23,7 @@ return function()
 		map('n', '<F2>', '<cmd>lua require("renamer").rename()<cr>')
 	end)
 	-- }}}
+
 	lsp.ensure_installed(my_lsp_servers)
 	lsp.setup()
 
@@ -59,6 +64,7 @@ return function()
 
 	vim.diagnostic.config({
 		virtual_text = true,
+		signs = false
 	})
 	vim.api.nvim_set_hl(0, 'DiagnosticUnderlineError', { underline = false, undercurl = true})
 
