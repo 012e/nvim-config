@@ -2,25 +2,25 @@ return function()
 	local my_lsp_servers = {
 		"sumneko_lua",
 		"gopls",
-		'html',
-		'cssls',
-		'tsserver',
-		"pyright"
+		"html",
+		"cssls",
+		"tsserver",
+		"pyright",
 	}
-	local lsp = require('lsp-zero')
-	lsp.preset('lsp-compe')
+	local lsp = require("lsp-zero")
+	lsp.preset("lsp-compe")
 	lsp.nvim_workspace()
-	lsp.set_preferences ({
-		sign_icons = {}
+	lsp.set_preferences({
+		sign_icons = {},
 	})
 
 	-- Remap lsp keys {{{
 	lsp.on_attach(function(client, bufnr)
 		local map = function(mode, lhs, rhs)
-			local opts = {remap = false, buffer = bufnr}
+			local opts = { remap = false, buffer = bufnr }
 			vim.keymap.set(mode, lhs, rhs, opts)
 		end
-		map('n', '<F2>', '<cmd>lua require("renamer").rename()<cr>')
+		map("n", "<F2>", '<cmd>lua require("renamer").rename()<cr>')
 	end)
 	-- }}}
 
@@ -28,7 +28,7 @@ return function()
 	lsp.setup()
 
 	-- Config cmp {{{
-	local cmp = require('cmp')
+	local cmp = require("cmp")
 	local cmp_config = lsp.defaults.cmp_config({
 		mapping = cmp.mapping.preset.insert({
 			["<C-k>"] = cmp.mapping.select_prev_item(),
@@ -61,11 +61,9 @@ return function()
 	cmp.setup(cmp_config)
 	-- }}}
 
-
 	vim.diagnostic.config({
 		virtual_text = true,
-		signs = false
+		signs = false,
 	})
-	vim.api.nvim_set_hl(0, 'DiagnosticUnderlineError', { underline = false, undercurl = true})
-
+	vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { underline = false, undercurl = true })
 end

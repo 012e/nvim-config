@@ -1,5 +1,5 @@
-local set      = vim.opt
-local global   = vim.g
+local set = vim.opt
+local global = vim.g
 
 global.mapleader = " " -- leader key
 
@@ -8,7 +8,7 @@ global.loaded_netrwPlugin = 0
 
 -- spelling
 set.spell = false
-set.spelllang = { 'en_us' }
+set.spelllang = { "en_us" }
 
 -- styling
 require("styling/default")
@@ -21,7 +21,7 @@ set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
 set.colorcolumn = "80"
 -- set.signcolumn = 'yes'
-vim.cmd[[set shm+=I]] -- no welcome screen
+vim.cmd([[set shm+=I]]) -- no welcome screen
 -- }}}
 
 -- misc {{{
@@ -29,7 +29,7 @@ set.smartcase = true
 set.ignorecase = true
 set.foldmethod = "marker"
 set.list = false
-vim.opt.listchars = { tab = '❯ ', eol = '↲' , trail = '-' }
+vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
 
 -- }}}
 

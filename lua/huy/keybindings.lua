@@ -1,4 +1,3 @@
-
 -- utils {{{
 local def_opts = { noremap = true, silent = true }
 
@@ -26,55 +25,59 @@ local function any(key, action)
 end
 
 local function nl(key, action)
-	n("<leader>"..key, action)
+	n("<leader>" .. key, action)
 end
 
 local function il(key, action)
-	i("<leader>"..key, action)
+	i("<leader>" .. key, action)
 end
 
 local function vl(key, action)
-	v("<leader>"..key, action)
+	v("<leader>" .. key, action)
 end
 
 local function anyl(key, action)
-	any("<leader>"..key, action)
+	any("<leader>" .. key, action)
 end
 
 local function cmd(command)
-	return "<cmd>"..command.."<cr>"
+	return "<cmd>" .. command .. "<cr>"
 end
 
 local function insert_cmd(command)
-	return "<C-o>"..command
+	return "<C-o>" .. command
 end
 
-local function lua(command)
-	return "lua "..command
-end
 -- }}}
 
 -- miscs {{{
-n("<ESC>", cmd "noh")
-n("U", cmd "UndoTreeToggle")
+n("<ESC>", cmd("noh"))
+n("U", cmd("UndoTreeToggle"))
 
 -- save file
-i("<C-Return>", insert_cmd "o")
-i("<C-S-Return>", insert_cmd "O")
-any("<C-s>", cmd "w")
+i("<C-Return>", insert_cmd("o"))
+i("<C-S-Return>", insert_cmd("O"))
+any("<C-s>", cmd("w"))
 
 -- move line up/down
 v("J", ":m '>+1<CR>gv=gv")
 v("K", ":m '<-2<CR>gv=gv")
 
 -- buffer management
-any("<C-l>", cmd "bnext")
-any("<C-h>", cmd "bprevious")
+any("<C-l>", cmd("bnext"))
+any("<C-h>", cmd("bprevious"))
 any("<C-S-S>", function()
 	require("harpoon.mark").add_file()
-	print("added to harpoon "..vim.fn.expand('%'))
+	print("added to harpoon " .. "`" .. vim.fn.expand("%:t") .. "`")
 end)
-any("H", cmd "Telescope harpoon marks")
+any("<C-S-H>", function()
+	require("harpoon.ui").nav_next()
+end)
+any("<C-S-L>", function()
+	require("harpoon.ui").nav_prev()
+end)
+any("<F29>", cmd("Telescope harpoon marks"))
+n("H", cmd("Telescope harpoon marks"))
 -- }}}
 
 -- movement {{{
@@ -87,7 +90,7 @@ nv("<M-NL>", "<C-e>2jzz")
 -- clipboard {{{
 n("<C-c>", '"+yy<CMD>echo "copied line"<cr>')
 i("<C-c>", '<ESC>"+yy<CMD>echo "copied line"<cr>a')
-v("<C-c>", '"+y'.. cmd'echo "copied selection"<cr>')
+v("<C-c>", '"+y' .. cmd('echo "copied selection"<cr>'))
 nl("y", '"+yy')
 -- }}}
 
@@ -99,31 +102,34 @@ v("<S-Tab>", "<gv")
 -- }}}
 
 -- Lsp {{{
-vim.keymap.set("n", "<F2>", cmd 'lua require("renamer").rename()', {remap = true})
+vim.keymap.set("n", "<F2>", cmd('lua require("renamer").rename()'), { remap = true })
 -- }}}
 
 -- Comment {{{
-n("<C-_>", function() require("Comment.api").toggle.linewise.current() end)
-i("<C-_>", function() require("Comment.api").toggle.linewise.current() end)
+n("<C-_>", function()
+	require("Comment.api").toggle.linewise.current()
+end)
+i("<C-_>", function()
+	require("Comment.api").toggle.linewise.current()
+end)
 v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>")
 -- }}}
 
 -- Filesys tree {{{
-any("<C-;>",   "<cmd>Neotree filesystem reveal right<cr>")
+any("<C-;>", "<cmd>Neotree filesystem reveal right<cr>")
 any("<C-S-:>", "<cmd>Neotree close<cr>")
 -- }}}
 
 -- Telescope {{{
-local builtin = require("telescope.builtin")
-nl("ff", builtin.find_files)
-nl("fg", builtin.live_grep)
-nl("fb", builtin.buffers)
-n("<F5>", builtin.find_files)
-n("<C-f>", builtin.live_grep)
+local telescope_builtin = require("telescope.builtin")
+nl("ff", telescope_builtin.find_files)
+nl("fg", telescope_builtin.live_grep)
+nl("fb", telescope_builtin.buffers)
+n("<F5>", telescope_builtin.find_files)
+n("<C-f>", telescope_builtin.live_grep)
 -- }}}
 
 -- Buffer movement {{{
-n("<M-l>", cmd "SmartCursorMoveRight")
-n("<M-h>", cmd "SmartCursorMoveLeft")
+n("<M-l>", cmd("SmartCursorMoveRight"))
+n("<M-h>", cmd("SmartCursorMoveLeft"))
 -- }}}
-

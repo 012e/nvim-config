@@ -8,7 +8,6 @@ local function stdout_exe_cmd(cmd)
 	return s
 end
 
-
 local function is_git_repo()
 	-- Must direct stderr to /dev/null because for some reason
 	-- the error messsage appear in the buffer
