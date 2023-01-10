@@ -11,6 +11,12 @@ end
 local lazy_opts = {
 	defaults = {
 		lazy = true
+	},
+	performance = {
+		cache = {
+			enabled = true,
+			-- disable_events = {},
+		},
 	}
 }
 
@@ -20,23 +26,29 @@ require("lazy").setup({
 	"andymass/vim-matchup",
 	"numToStr/Comment.nvim",
 	"tpope/vim-repeat",
-	{
-		"mbbill/undotree",
-		cmd = "UndoTreeToggle"
+	{ "ThePrimeagen/harpoon", dependencies = "nvim-lua/plenary.nvim",
+		config = function()
+			require("telescope").load_extension('harpoon')
+		end
 	},
+	{"junegunn/vim-easy-align",          cmd = "EasyAlign" },
+	{ "simrat39/symbols-outline.nvim",   config = {} },
+	{ "luukvbaal/stabilize.nvim",        lazy = "VeryLazy", config = {} },
+	{ "j-hui/fidget.nvim",               lazy = false, config = {} },
+	{
+		"nvim-treesitter/nvim-treesitter",
+		dependencies = 'nvim-treesitter/nvim-treesitter-textobjects',
+		config = myconf("treesitter")
+	},
+	{ "kylechui/nvim-surround",          event = "InsertEnter", config = {} },
+	{ "windwp/nvim-autopairs",           event = "InsertEnter", config = myconf("autopairs") },
+	{ "mbbill/undotree", cmd = "UndoTreeToggle" },
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft" },
 		config = { silent = true, tmux_integration = false }
 
 	},
-	{"junegunn/vim-easy-align",          cmd = "EasyAlign" },
-	{ "simrat39/symbols-outline.nvim",   config = {} },
-	{ "luukvbaal/stabilize.nvim",        lazy = "VeryLazy", config = {} },
-	{ "j-hui/fidget.nvim",               lazy = false, config = {} },
-	{ "nvim-treesitter/nvim-treesitter", config = myconf("treesitter") },
-	{ "kylechui/nvim-surround",          event = "InsertEnter", config = {} },
-	{ "windwp/nvim-autopairs",           event = "InsertEnter", config = myconf("autopairs") },
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		cmd = { "Neotree" },
@@ -45,7 +57,7 @@ require("lazy").setup({
 			"nvim-tree/nvim-web-devicons",
 			"MunifTanjim/nui.nvim",
 		},
-		config = myconf("neo-tree")
+		config =  { close_if_last_window = true }
 	},
 	{
 		"nvim-telescope/telescope.nvim",
@@ -100,28 +112,25 @@ require("lazy").setup({
 		-- enabled = false,
 		priority = 100,
 		lazy = false,
-		config = function()
-			vim.o.background = "dark"
-			vim.cmd([[colorscheme gruvbox]])
-		end
+		config = setup_theme "gruvbox"
 	},
 	{
 		"Shatur/neovim-ayu",
 		enabled = false,
 		priority = 100,
 		lazy = false,
-		config = function()
-			vim.cmd "colorscheme ayu"
-		end
+		config = setup_theme "ayu"
 	},
 	{
 		"folke/tokyonight.nvim",
 		enabled = false,
 		priority = 100,
 		lazy = false,
-		config = setup_theme("tokyonight-storm")
+		config = setup_theme "tokyonight-storm"
 	}
 	-- }}}
-
 }, lazy_opts)
 -- }}}
+
+-- local plugins
+require("git-session")
