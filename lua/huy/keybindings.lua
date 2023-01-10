@@ -1,3 +1,4 @@
+
 -- utils {{{
 local def_opts = { noremap = true, silent = true }
 
@@ -47,6 +48,10 @@ end
 local function insert_cmd(command)
 	return "<C-o>"..command
 end
+
+local function lua(command)
+	return "lua "..command
+end
 -- }}}
 
 -- miscs {{{
@@ -57,6 +62,19 @@ n("U", cmd "UndoTreeToggle")
 i("<C-Return>", insert_cmd "o")
 i("<C-S-Return>", insert_cmd "O")
 any("<C-s>", cmd "w")
+
+-- move line up/down
+v("J", ":m '>+1<CR>gv=gv")
+v("K", ":m '<-2<CR>gv=gv")
+
+-- buffer management
+any("<C-l>", cmd "bnext")
+any("<C-h>", cmd "bprevious")
+any("<C-S-S>", function()
+	require("harpoon.mark").add_file()
+	print("added to harpoon "..vim.fn.expand('%'))
+end)
+any("H", cmd "Telescope harpoon marks")
 -- }}}
 
 -- movement {{{
