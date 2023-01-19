@@ -4,8 +4,10 @@ return function()
 	local sources = {
 		null_ls.builtins.formatting.goimports, -- go
 		null_ls.builtins.formatting.prettierd, -- the web
+		null_ls.builtins.formatting.prettierd, -- the web
+		null_ls.builtins.formatting.stylua, -- lua
 		null_ls.builtins.formatting.black, -- python
-		null_ls.builtins.formatting.shfmt, -- shell
+		-- null_ls.builtins.formatting.shfmt, -- shell
 		null_ls.builtins.formatting.rustfmt, -- rust
 	}
 

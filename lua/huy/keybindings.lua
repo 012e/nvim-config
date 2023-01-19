@@ -44,6 +44,10 @@ local function cmd(command)
 	return "<cmd>" .. command .. "<cr>"
 end
 
+local function lua(command)
+	return cmd("lua " .. command)
+end
+
 local function insert_cmd(command)
 	return "<C-o>" .. command
 end
@@ -52,7 +56,7 @@ end
 
 -- miscs {{{
 n("<ESC>", cmd("noh"))
-n("U", cmd("UndoTreeToggle"))
+n("U", cmd("UndotreeToggle"))
 
 -- save file
 i("<C-Return>", insert_cmd("o"))
@@ -64,20 +68,33 @@ v("J", ":m '>+1<CR>gv=gv")
 v("K", ":m '<-2<CR>gv=gv")
 
 -- buffer management
-any("<C-l>", cmd("bnext"))
-any("<C-h>", cmd("bprevious"))
+n("<C-S-l>", cmd("bnext"))
+n("<C-S-h>", cmd("bprevious"))
 any("<C-S-S>", function()
-	require("harpoon.mark").add_file()
-	print("added to harpoon " .. "`" .. vim.fn.expand("%:t") .. "`")
+	require("grapple").toggle()
+	if require("grapple").exists() then
+		print("added to Grapple " .. "`" .. vim.fn.expand("%:t") .. "`")
+	else
+		print("removed from Grapple " .. "`" .. vim.fn.expand("%:t") .. "`")
+	end
 end)
-any("<C-S-H>", function()
-	require("harpoon.ui").nav_next()
-end)
-any("<C-S-L>", function()
-	require("harpoon.ui").nav_prev()
-end)
-any("<F29>", cmd("Telescope harpoon marks"))
-n("H", cmd("Telescope harpoon marks"))
+any("<C-H>", cmd("GrappleCycle forward"))
+any("<C-L>", cmd("GrappleCycle backward"))
+any("<F29>", cmd("GrapplePopup tags"))
+
+-- auto center searches
+n("n", "nzzzv")
+n("N", "Nzzzv")
+
+-- aliases
+i( -- on new line {}
+	"<M-[>",
+	[[{
+}]] .. insert_cmd("O")
+)
+any("<F33>", cmd("!make"))
+nl("o", "o<ESC>")
+nl("O", "O<ESC>")
 -- }}}
 
 -- movement {{{
@@ -85,6 +102,12 @@ nv("<M-k>", "<C-u>zz")
 nv("<M-j>", "<C-d>zz")
 nv("<M-C-K>", "<C-y>2kzz")
 nv("<M-NL>", "<C-e>2jzz")
+nv("{", "{zz")
+nv("}", "}zz")
+
+-- insert mode movements {{{
+i("<C-l>", insert_cmd("l"))
+i("<C-h>", insert_cmd("h"))
 -- }}}
 
 -- clipboard {{{
@@ -116,20 +139,26 @@ v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmo
 -- }}}
 
 -- Filesys tree {{{
-any("<C-;>", "<cmd>Neotree filesystem reveal right<cr>")
-any("<C-S-:>", "<cmd>Neotree close<cr>")
+any("<C-;>", cmd("Neotree filesystem reveal right"))
+any("<C-S-:>", cmd("Neotree close"))
 -- }}}
 
 -- Telescope {{{
 local telescope_builtin = require("telescope.builtin")
 nl("ff", telescope_builtin.find_files)
+nl("fy", cmd("Telescope neoclip default"))
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
 n("<F5>", telescope_builtin.find_files)
-n("<C-f>", telescope_builtin.live_grep)
+nl("/", telescope_builtin.current_buffer_fuzzy_find)
+nl("<F5>", cmd("lua require('telescope').extensions.frecency.frecency({ workspace = 'CWD' })"))
 -- }}}
 
 -- Buffer movement {{{
 n("<M-l>", cmd("SmartCursorMoveRight"))
 n("<M-h>", cmd("SmartCursorMoveLeft"))
+-- }}}
+
+-- no name {{{
+any("<F33>", cmd("make"))
 -- }}}

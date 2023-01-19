@@ -15,7 +15,6 @@ local lazy_opts = {
 	performance = {
 		cache = {
 			enabled = true,
-			-- disable_events = {},
 		},
 	},
 }
@@ -25,25 +24,57 @@ require("lazy").setup({
 	"andymass/vim-matchup",
 	"numToStr/Comment.nvim",
 	"tpope/vim-repeat",
-	{
-		"ThePrimeagen/harpoon",
-		dependencies = "nvim-lua/plenary.nvim",
-		config = function()
-			require("telescope").load_extension("harpoon")
-		end,
-	},
 	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
+	{ "mbbill/undotree", cmd = "UndotreeToggle" },
 	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
 	{ "j-hui/fidget.nvim", lazy = false, config = {} },
+	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
+	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
+	{
+		"cbochs/grapple.nvim",
+		cmd = { "GrappleCycle", "GrapplePopup" },
+		dependencies = { "nvim-lua/plenary.nvim" },
+	},
+	{
+		"folke/trouble.nvim",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		lazy = false,
+		config = {},
+	},
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
 		config = myconf("treesitter"),
 	},
-	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
-	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
-	{ "mbbill/undotree", cmd = "UndoTreeToggle" },
+
+	-- Telescope {{{
+	{
+		"AckslD/nvim-neoclip.lua",
+		lazy = false,
+		dependencies = {
+			"nvim-telescope/telescope.nvim",
+			{ "kkharji/sqlite.lua", module = "sqlite" },
+		},
+		config = myconf("neoclip"),
+	},
+	{
+		"nvim-telescope/telescope-frecency.nvim",
+		config = function()
+			require("telescope").load_extension("frecency")
+		end,
+		dependencies = { "kkharji/sqlite.lua", "nvim-telescope/telescope.nvim" },
+	},
+	{
+		"nvim-telescope/telescope.nvim",
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+		},
+		lazy = false,
+		config = myconf("telescope"),
+	},
+	-- }}}
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft" },
@@ -57,16 +88,7 @@ require("lazy").setup({
 			"nvim-tree/nvim-web-devicons",
 			"MunifTanjim/nui.nvim",
 		},
-		config = { close_if_last_window = true },
-	},
-	{
-		"nvim-telescope/telescope.nvim",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
-		},
-		cmd = "Telescope",
-		config = myconf("telescope"),
+		config = myconf("neo-tree"),
 	},
 	{
 		"kevinhwang91/nvim-hlslens",
@@ -105,7 +127,7 @@ require("lazy").setup({
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = {},
 	},
-	-- {{{ themes
+	-- themes {{{
 	{
 		"ellisonleao/gruvbox.nvim",
 		-- enabled = false,
@@ -125,11 +147,11 @@ require("lazy").setup({
 		enabled = false,
 		priority = 100,
 		lazy = false,
-		config = setup_theme("tokyonight-storm"),
+		config = setup_theme("tokyonight-night"),
 	},
 	-- }}}
 }, lazy_opts)
 -- }}}
 
 -- local plugins
-require("git-session")
+-- require("git-session")

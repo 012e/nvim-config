@@ -6,6 +6,9 @@ return function()
 		"cssls",
 		"tsserver",
 		"pyright",
+		"rust_analyzer",
+		"ruby_ls",
+		-- "clangd",
 	}
 	local lsp = require("lsp-zero")
 	lsp.preset("lsp-compe")
@@ -65,5 +68,4 @@ return function()
 		virtual_text = true,
 		signs = false,
 	})
-	vim.api.nvim_set_hl(0, "DiagnosticUnderlineError", { underline = false, undercurl = true })
 end
