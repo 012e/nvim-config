@@ -31,6 +31,7 @@ require("lazy").setup({
 	{ "j-hui/fidget.nvim", lazy = false, config = {} },
 	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
+	"ThePrimeagen/harpoon",
 	{
 		"cbochs/grapple.nvim",
 		cmd = { "GrappleCycle", "GrapplePopup" },

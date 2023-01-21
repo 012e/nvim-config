@@ -71,24 +71,17 @@ v("K", ":m '<-2<CR>gv=gv")
 -- buffer management
 n("<C-S-l>", cmd("bnext"))
 n("<C-S-h>", cmd("bprevious"))
-any("<C-S-S>", function()
-	require("grapple").toggle()
-	if require("grapple").exists() then
-		print("added to Grapple " .. "`" .. vim.fn.expand("%:t") .. "`")
-	else
-		print("removed from Grapple " .. "`" .. vim.fn.expand("%:t") .. "`")
-	end
-end)
-any("<C-H>", cmd("GrappleCycle forward"))
-any("<C-L>", cmd("GrappleCycle backward"))
-any("<F29>", cmd("GrapplePopup tags"))
+any("<C-S-S>", cmd('lua require("harpoon.mark").toggle_file()'))
+any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'))
+any("<C-L>", cmd('lua require("harpoon.ui").nav_next()'))
+any("<F29>", cmd('lua require("harpoon.ui").toggle_quick_menu()'))
 
 -- auto center searches
 n("n", "nzzzv")
 n("N", "Nzzzv")
 
 -- aliases
-i(-- on new line {}
+i( -- on new line {}
 	"<M-[>",
 	[[{
 }]] .. insert_cmd("O")
