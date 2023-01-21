@@ -20,6 +20,8 @@ set.cmdheight = 1
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
 set.colorcolumn = "80"
+set.number = true
+set.relativenumber = true
 -- set.signcolumn = 'yes'
 vim.cmd([[set shm+=I]]) -- no welcome screen
 -- }}}
@@ -27,16 +29,15 @@ vim.cmd([[set shm+=I]]) -- no welcome screen
 -- misc {{{
 set.smartcase = true
 set.ignorecase = true
-set.foldmethod = "marker"
-set.list = false
-vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
+-- set.list = false
+-- vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
 
 -- }}}
 
 -- undo {{{
 vim.opt.swapfile = false
 vim.opt.backup = false
-vim.opt.undodir = os.getenv("HOME") .. "/.vim/undodir"
+vim.opt.undodir = os.getenv("HOME") .. "/.cache/vim/undodir"
 vim.opt.undofile = true
 -- }}}
 
