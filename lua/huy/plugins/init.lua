@@ -44,19 +44,9 @@ require("lazy").setup({
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
 		config = myconf("treesitter"),
-	},
-
-	-- Telescope {{{
-	{
-		"AckslD/nvim-neoclip.lua",
-		lazy = false,
-		dependencies = {
-			"nvim-telescope/telescope.nvim",
-			{ "kkharji/sqlite.lua", module = "sqlite" },
-		},
-		config = myconf("neoclip"),
 	},
 	{
 		"nvim-telescope/telescope-frecency.nvim",
@@ -99,6 +89,17 @@ require("lazy").setup({
 		"jose-elias-alvarez/null-ls.nvim",
 		lazy = false,
 		config = myconf("null-ls"),
+	},
+	{
+		"lukas-reineke/indent-blankline.nvim",
+		lazy = "VeryLazy",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+		setup = myconf("indent-blankline"),
+	},
+	{
+		"lewis6991/gitsigns.nvim",
+		lazy = false,
+		config = { signcolumn = false, numhl = true },
 	},
 	{
 		"VonHeikemen/lsp-zero.nvim",
