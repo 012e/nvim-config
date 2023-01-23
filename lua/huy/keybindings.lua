@@ -86,7 +86,6 @@ i( -- on new line {}
 	[[{
 }]] .. insert_cmd("O")
 )
-any("<F33>", cmd("!make"))
 nl("o", "o<ESC>")
 nl("O", "O<ESC>")
 -- }}}
