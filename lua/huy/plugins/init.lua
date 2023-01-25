@@ -9,9 +9,7 @@ local function setup_theme(theme)
 end
 
 local lazy_opts = {
-	defaults = {
-		lazy = true,
-	},
+	defaults = {},
 	performance = {
 		cache = {
 			enabled = true,
@@ -19,53 +17,59 @@ local lazy_opts = {
 	},
 }
 
--- Setup plugins {{{
+-- Setup plugins {
 require("lazy").setup({
-	"andymass/vim-matchup",
-	"numToStr/Comment.nvim",
-	"tpope/vim-repeat",
+	"ThePrimeagen/harpoon",
+	{ "andymass/vim-matchup", lazy = true },
+	{ "numToStr/Comment.nvim", lazy = false, config = {} },
+	{ "tpope/vim-repeat", lazy = true },
 	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
 	{ "mbbill/undotree", cmd = "UndotreeToggle" },
 	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
-	{ "j-hui/fidget.nvim", lazy = false, config = {} },
+	{ "j-hui/fidget.nvim", config = {} },
 	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
-	"ThePrimeagen/harpoon",
-	{
-		"cbochs/grapple.nvim",
-		cmd = { "GrappleCycle", "GrapplePopup" },
-		dependencies = { "nvim-lua/plenary.nvim" },
-	},
-	{
-		"folke/trouble.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		lazy = false,
-		config = {},
-	},
+	-- {
+	-- 	"ggandor/leap.nvim",
+	-- 	config = function()
+	-- 		require("leap").add_default_mappings()
+	-- 	end,
+	-- },
 	{
 		"nvim-treesitter/nvim-treesitter",
-		lazy = false,
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
 		config = myconf("treesitter"),
 	},
 	{
-		"nvim-telescope/telescope-frecency.nvim",
+		"danielfalk/smart-open.nvim",
+		lazy = true,
 		config = function()
-			require("telescope").load_extension("frecency")
+			require("telescope").load_extension("smart_open")
 		end,
-		dependencies = { "kkharji/sqlite.lua", "nvim-telescope/telescope.nvim" },
+		dependencies = {
+			"kkharji/sqlite.lua",
+			"nvim-telescope/telescope.nvim",
+			"nvim-telescope/telescope-fzy-native.nvim",
+		},
+	},
+	{
+		"folke/which-key.nvim",
+		config = function()
+			vim.o.timeout = true
+			vim.o.timeoutlen = 300
+			require("which-key").setup({})
+		end,
 	},
 	{
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+			-- { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+			{ "nvim-telescope/telescope-fzy-native.nvim" },
 		},
-		lazy = false,
 		config = myconf("telescope"),
 	},
-	-- }}}
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft" },
@@ -84,11 +88,33 @@ require("lazy").setup({
 	{
 		"kevinhwang91/nvim-hlslens",
 		event = "VeryLazy",
-		config = { nearest_only = true },
+		config = function()
+			require("hlslens").setup({ nearest_only = true })
+
+			local kopts = { noremap = true, silent = true }
+
+			vim.api.nvim_set_keymap(
+				"n",
+				"n",
+				[[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>zz]],
+				kopts
+			)
+			vim.api.nvim_set_keymap(
+				"n",
+				"N",
+				[[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>zz]],
+				kopts
+			)
+			vim.api.nvim_set_keymap("n", "*", [[*<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
+			vim.api.nvim_set_keymap("n", "#", [[#<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
+			vim.api.nvim_set_keymap("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
+			vim.api.nvim_set_keymap("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
+
+			vim.api.nvim_set_keymap("n", "<Leader>l", "<Cmd>noh<CR>", kopts)
+		end,
 	},
 	{
 		"jose-elias-alvarez/null-ls.nvim",
-		lazy = false,
 		config = myconf("null-ls"),
 	},
 	{
@@ -99,7 +125,7 @@ require("lazy").setup({
 	},
 	{
 		"lewis6991/gitsigns.nvim",
-		lazy = false,
+		lazy = "VeryLazy",
 		config = { signcolumn = false, numhl = true },
 	},
 	{
@@ -121,39 +147,38 @@ require("lazy").setup({
 			"L3MON4D3/LuaSnip",
 			"rafamadriz/friendly-snippets",
 		},
-		lazy = false,
 		config = myconf("lsp-zero"),
 	},
 	{
 		"filipdutescu/renamer.nvim",
+		lazy = "VeryLazy",
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = {},
+	},
+	{
+		"nvim-lualine/lualine.nvim",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		config = myconf("lualine"),
 	},
 	-- themes {{{
 	{
 		"ellisonleao/gruvbox.nvim",
 		-- enabled = false,
 		priority = 100,
-		lazy = false,
 		config = setup_theme("gruvbox"),
 	},
 	{
 		"Shatur/neovim-ayu",
 		enabled = false,
 		priority = 100,
-		lazy = false,
 		config = setup_theme("ayu"),
 	},
 	{
 		"folke/tokyonight.nvim",
 		enabled = false,
 		priority = 100,
-		lazy = false,
 		config = setup_theme("tokyonight-night"),
 	},
 	-- }}}
 }, lazy_opts)
--- }}}
-
--- local plugins
--- require("git-session")
+-- }
