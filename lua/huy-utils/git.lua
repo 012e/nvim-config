@@ -1,4 +1,5 @@
 local run_shell = require("huy-utils/run_shell")
+local fs = require("huy-utils/fs")
 
 M = {}
 
@@ -10,8 +11,12 @@ function M.in_git_repo()
 	return (run_shell.get_exit_code_sync("git rev-parse --is-inside-work-tree") == 0)
 end
 
-function M.run_shell_here(cmd, arguments)
+function M.run_shell_in_root(cmd, arguments)
 	run_shell.run(cmd, arguments, M.get_git_root())
+end
+
+function M.git_root_contain(name)
+	return fs.file_exists(M.get_git_root .. name)
 end
 
 return M
