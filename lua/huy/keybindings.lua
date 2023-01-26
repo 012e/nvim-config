@@ -1,43 +1,55 @@
 -- utils {{{
 local def_opts = { noremap = true, silent = true }
 
-local function n(key, action)
-	vim.keymap.set("n", key, action, def_opts)
+local function n(key, action, opt)
+	if opt == nil then
+		vim.keymap.set("n", key, action, def_opts)
+	else
+		vim.keymap.set("n", key, action, opt)
+	end
 end
 
-local function i(key, action)
-	vim.keymap.set("i", key, action, def_opts)
+local function i(key, action, opt)
+	if opt == nil then
+		vim.keymap.set("i", key, action, def_opts)
+	else
+		vim.keymap.set("i", key, action, opt)
+	end
 end
 
-local function v(key, action)
-	vim.keymap.set("v", key, action, def_opts)
+local function v(key, action, opt)
+	if opt == nil then
+		vim.keymap.set("v", key, action, def_opts)
+	else
+		vim.keymap.set("v", key, action, opt)
+	end
 end
 
-local function nv(key, action)
-	n(key, action)
-	v(key, action)
+local function nv(key, action, opt)
+	n(key, action, opt)
+	v(key, action, opt)
 end
 
-local function any(key, action)
-	n(key, action)
-	i(key, action)
-	v(key, action)
+local function any(key, action, opt)
+	n(key, action, opt)
+	i(key, action, opt)
+	v(key, action, opt)
 end
 
-local function nl(key, action)
-	n("<leader>" .. key, action)
+local function nl(key, action, opt)
+	n("<leader>" .. key, action, opt)
 end
 
-local function il(key, action)
-	i("<leader>" .. key, action)
+local function il(key, action, opt)
+	i("<leader>" .. key, action, opt)
 end
 
-local function vl(key, action)
-	v("<leader>" .. key, action)
+local function vl(key, action, opt)
+	v("<leader>" .. key, action, opt)
 end
 
-local function anyl(key, action)
-	any("<leader>" .. key, action)
+local function anyl(key, action, opt)
+	any("<leader>" .. key, action, opt)
 end
 
 local function cmd(command)
@@ -54,7 +66,7 @@ end
 
 -- }}}
 
--- miscs {{{
+-- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
 n("<cr>", "zz")
@@ -81,48 +93,50 @@ n("n", "nzzzv")
 n("N", "Nzzzv")
 
 -- aliases
-i( -- on new line {}
+i(-- on new line {}
 	"<M-[>",
 	[[{
 }]] .. insert_cmd("O")
 )
 nl("o", "o<ESC>")
 nl("O", "O<ESC>")
--- }}}
+-- }
 
--- movement {{{
+-- movement {
 nv("<M-k>", "<C-u>zz")
 nv("<M-j>", "<C-d>zz")
+nv("<C-k>", "<C-u>zz", { remap = true }) -- remap to override lsp zero config
+nv("<C-j>", "<C-d>zz")
 nv("<M-C-K>", "<C-y>2kzz")
 nv("<M-NL>", "<C-e>2jzz")
 nv("{", "{zz")
 nv("}", "}zz")
 
--- insert mode movements {{{
+-- insert mode movements {
 i("<C-l>", insert_cmd("l"))
 i("<C-h>", insert_cmd("h"))
--- }}}
+-- }
 
--- clipboard {{{
+-- clipboard {
 n("<C-c>", '"+yy<CMD>echo "copied line"<cr>')
 i("<C-c>", '<ESC>"+yy<CMD>echo "copied line"<cr>a')
 v("<C-c>", '"+y' .. cmd('echo "copied selection"<cr>'))
 nl("y", '"+y')
 vl("y", '"+y')
--- }}}
+-- }
 
--- indenting {{{
+-- indenting {
 n("<Tab>", ">>")
 n("<S-Tab>", "<<")
 v("<Tab>", ">gv")
 v("<S-Tab>", "<gv")
--- }}}
+-- }
 
--- Lsp {{{
-vim.keymap.set("n", "<F2>", cmd('lua require("renamer").rename()'), { remap = true })
--- }}}
+-- Lsp {
+n("<F2>", cmd('lua require("renamer").rename()'), { remap = true })
+-- }
 
--- Comment {{{
+-- Comment {
 n("<C-_>", function()
 	require("Comment.api").toggle.linewise.current()
 end)
@@ -130,38 +144,37 @@ i("<C-_>", function()
 	require("Comment.api").toggle.linewise.current()
 end)
 v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>")
--- }}}
+-- }
 
--- Filesys tree {{{
+-- Filesys tree {
 any("<C-;>", cmd("Neotree filesystem reveal right"))
 any("<C-S-:>", cmd("Neotree close"))
--- }}}
+-- }
 
--- Telescope {{{
+-- Telescope {
 local telescope_builtin = require("telescope.builtin")
 n("<F5>", telescope_builtin.find_files)
 nl("ff", telescope_builtin.find_files)
-nl("fy", cmd("Telescope neoclip default"))
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
 nl("/", telescope_builtin.current_buffer_fuzzy_find)
-nl("<F5>", cmd("lua require('telescope').extensions.frecency.frecency({ workspace = 'CWD' })"))
+nl("<F5>", lua("require('telescope').extensions.frecency.frecency({ workspace = 'CWD' })"))
 nl("p", telescope_builtin.registers)
--- }}}
+-- }
 
--- Buffer movement {{{
+-- Buffer movement {
 n("<M-l>", cmd("SmartCursorMoveRight"))
 n("<M-h>", cmd("SmartCursorMoveLeft"))
--- }}}
+-- }
 
--- {{{
+-- {
 n("<F33>", function()
 	local run_cmd = vim.g.autorun_cmd
 	local git = require("huy-utils/git")
 	local run_shell = require("huy-utils/run_shell")
 	if run_cmd ~= nil then
 		if git.in_git_repo() then
-			git.run_shell_here("popupcmd", { run_cmd })
+			git.run_shell_in_root("popupcmd", { run_cmd })
 		else
 			run_shell.just_run("popupcmd", { run_cmd })
 		end
@@ -169,4 +182,4 @@ n("<F33>", function()
 		print("no command yet")
 	end
 end)
--- }}}
+-- }
