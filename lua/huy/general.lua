@@ -13,7 +13,7 @@ set.spelllang = { "en_us" }
 -- styling
 require("styling/default")
 
--- UI {{{
+-- UI {
 set.termguicolors = true
 set.laststatus = 0
 set.cmdheight = 1
@@ -24,23 +24,23 @@ set.number = true
 set.relativenumber = true
 -- set.signcolumn = 'yes'
 vim.cmd([[set shm+=I]]) -- no welcome screen
--- }}}
+-- }
 
--- misc {{{
+-- misc {
 set.smartcase = true
 set.ignorecase = true
+set.foldmethod = "marker"
 -- set.list = false
 -- vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
+-- }
 
--- }}}
-
--- undo {{{
+-- undo {
 vim.opt.swapfile = false
 vim.opt.backup = false
 vim.opt.undodir = os.getenv("HOME") .. "/.cache/vim/undodir"
 vim.opt.undofile = true
--- }}}
+-- }
 
--- vim.cmd {{{
+-- vim.cmd {
 vim.cmd("autocmd BufEnter * set formatoptions-=cro") -- disable auto comment
--- }}}
+-- }
