@@ -24,13 +24,14 @@ return function()
 			vim.keymap.set(mode, lhs, rhs, opts)
 		end
 		map("n", "<F2>", '<cmd>lua require("renamer").rename()<cr>')
+		map("n", "<C-k>", "<C-u>zz")
 	end)
 	-- }}}
 
 	lsp.ensure_installed(my_lsp_servers)
 	lsp.setup()
 
-	-- Config cmp {{{
+	-- config cmp {{{
 	local cmp = require("cmp")
 	local cmp_config = lsp.defaults.cmp_config({
 		mapping = cmp.mapping.preset.insert({
@@ -50,7 +51,7 @@ return function()
 			["<Tab>"] = cmp.mapping(function(fallback)
 				if cmp.visible() then
 					cmp.confirm({
-						behavior = cmp.ConfirmBehavior.Replace,
+						behavior = cmp.ConfirmBehavior.Insert,
 						select = true,
 					})
 				elseif require("luasnip").expand_or_jumpable() then
@@ -61,6 +62,7 @@ return function()
 			end),
 		}),
 	})
+	cmp_config["mapping"]["<CR>"] = nil
 	cmp.setup(cmp_config)
 	-- }}}
 
