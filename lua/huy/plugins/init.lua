@@ -21,7 +21,7 @@ local lazy_opts = {
 require("lazy").setup({
 	"ThePrimeagen/harpoon",
 	{ "andymass/vim-matchup", lazy = true },
-	{ "numToStr/Comment.nvim", lazy = false, config = {} },
+	{ "numToStr/Comment.nvim", lazy = "BufEnter", config = {} },
 	{ "tpope/vim-repeat", lazy = true },
 	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
@@ -125,7 +125,6 @@ require("lazy").setup({
 	},
 	{
 		"lewis6991/gitsigns.nvim",
-		lazy = "VeryLazy",
 		config = { signcolumn = false, numhl = true },
 	},
 	{
@@ -157,6 +156,7 @@ require("lazy").setup({
 	},
 	{
 		"nvim-lualine/lualine.nvim",
+		enabled = false,
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = myconf("lualine"),
 	},
