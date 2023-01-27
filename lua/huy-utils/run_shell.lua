@@ -1,12 +1,13 @@
 local job = require("plenary.job")
 
-M = {}
+local M = {}
 
 function M.run(cmd, arguments, cwd)
 	job:new({
 		command = cmd,
 		args = arguments,
 		cwd = cwd,
+		on_stderr = function() end,
 	}):start()
 end
 
@@ -27,7 +28,7 @@ function M.get_stdout_sync(cmd, do_strip)
 end
 
 function M.get_exit_code_sync(cmd)
-	return os.execute(cmd)
+	return os.execute(cmd .. " > /dev/null 2>&1") -- discard any stdout and stderr
 end
 
 return M

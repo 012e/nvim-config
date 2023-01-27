@@ -1,7 +1,7 @@
 local run_shell = require("huy-utils/run_shell")
 local fs = require("huy-utils/fs")
 
-M = {}
+local M = {}
 
 function M.get_git_root()
 	return run_shell.get_stdout_sync("git rev-parse --show-toplevel", true)
