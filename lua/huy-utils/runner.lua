@@ -4,7 +4,7 @@ local run_shell = require("huy-utils/run_shell")
 
 local M = {}
 
-local function is_good(target)
+local function is_positive(target)
 	return target == "true"
 		or target == true
 		or target == 1
@@ -20,18 +20,22 @@ local function not_blank(target)
 end
 
 function M.update_autorun_cmd()
-	vim.ui.input({ prompt = "Autorun command for this filetype (" .. utils.get_filetype() .. ")? " }, function(cmd)
-		if not_blank(cmd) then
-			vim.g.autorun_cmd = cmd
-		else
-			print("The input is blank! The command is not changed.")
+	utils.just_input(
+		{ prompt = "Autorun command for this filetype (" .. utils.get_filetype() .. ")? ", default = vim.g.autorun_cmd },
+		function(cmd)
+			if not_blank(cmd) then
+				vim.g.autorun_cmd = cmd
+				print("updated new autorun command")
+			else
+				print("the input is blank, the autorun cmd is not changed.")
+			end
 		end
-	end)
+	)
 end
 
 function M.update_autorun_cmd_silent()
-	vim.ui.input({ prompt = "Run commands silently? " }, function(input)
-		if is_good(input) then
+	utils.just_input({ prompt = "Run commands silently? ", default = vim.g.autorun_cmd_silent }, function(input)
+		if is_positive(input) then
 			vim.g.autorun_cmd_silent = true
 		end
 	end)
@@ -39,6 +43,10 @@ end
 
 function M.run()
 	local run_cmd = vim.g.autorun_cmd
+	if run_cmd == nil then
+		print("no command yet")
+		return
+	end
 
 	local cmd = { run_cmd } -- create for later modification
 	if vim.g.autorun_cmd_silent then
@@ -46,14 +54,10 @@ function M.run()
 		print("ran command silently")
 	end
 
-	if run_cmd ~= nil then
-		if git.in_git_repo() then
-			git.run_shell_in_root("popupcmd", cmd)
-		else
-			run_shell.just_run("popupcmd", cmd)
-		end
+	if git.in_git_repo() then
+		git.run_shell_in_root("popupcmd", cmd)
 	else
-		print("no command yet")
+		run_shell.just_run("popupcmd", cmd)
 	end
 end
 
