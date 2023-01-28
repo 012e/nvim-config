@@ -66,6 +66,10 @@ end
 
 -- }}}
 
+-- disabled keys {
+any("<F1>", "")
+-- }
+
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
@@ -156,6 +160,7 @@ nl("ff", telescope_builtin.find_files)
 nl("fs", telescope_builtin.lsp_document_symbols)
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
+nl("fk", telescope_builtin.keymaps)
 nl("/", telescope_builtin.current_buffer_fuzzy_find)
 nl("<F5>", lua("require('telescope').extensions.frecency.frecency({ workspace = 'CWD' })"))
 nl("p", telescope_builtin.registers)
@@ -169,5 +174,5 @@ n("<M-h>", cmd("SmartCursorMoveLeft"))
 -- }
 
 -- {
-n("<F33>", require("huy-utils/runner").run)
+any("<F33>", require("huy-utils/runner").run)
 -- }
