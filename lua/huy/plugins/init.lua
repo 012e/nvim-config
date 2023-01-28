@@ -30,12 +30,6 @@ require("lazy").setup({
 	{ "j-hui/fidget.nvim", config = {} },
 	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
-	-- {
-	-- 	"ggandor/leap.nvim",
-	-- 	config = function()
-	-- 		require("leap").add_default_mappings()
-	-- 	end,
-	-- },
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
@@ -54,14 +48,6 @@ require("lazy").setup({
 		},
 	},
 	{
-		"folke/which-key.nvim",
-		config = function()
-			vim.o.timeout = true
-			vim.o.timeoutlen = 300
-			require("which-key").setup({})
-		end,
-	},
-	{
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
@@ -72,7 +58,7 @@ require("lazy").setup({
 	},
 	{
 		"mrjones2014/smart-splits.nvim",
-		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft" },
+		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
 		config = { silent = true, tmux_integration = false },
 	},
 	{
@@ -121,7 +107,6 @@ require("lazy").setup({
 		"lukas-reineke/indent-blankline.nvim",
 		lazy = "VeryLazy",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
-		setup = myconf("indent-blankline"),
 	},
 	{
 		"lewis6991/gitsigns.nvim",
@@ -154,12 +139,6 @@ require("lazy").setup({
 		dependencies = { "nvim-lua/plenary.nvim" },
 		config = {},
 	},
-	{
-		"nvim-lualine/lualine.nvim",
-		enabled = false,
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		config = myconf("lualine"),
-	},
 	-- themes {{{
 	{
 		"ellisonleao/gruvbox.nvim",
@@ -182,3 +161,6 @@ require("lazy").setup({
 	-- }}}
 }, lazy_opts)
 -- }
+
+-- can't config indent blankline in `config = {}`
+myconf("indent-blankline")()
