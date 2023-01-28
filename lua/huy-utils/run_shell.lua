@@ -7,7 +7,6 @@ function M.run(cmd, arguments, cwd)
 		command = cmd,
 		args = arguments,
 		cwd = cwd,
-		on_stderr = function() end,
 	}):start()
 end
 

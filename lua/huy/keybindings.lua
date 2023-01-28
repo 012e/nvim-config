@@ -81,8 +81,8 @@ v("J", ":m '>+1<CR>gv=gv")
 v("K", ":m '<-2<CR>gv=gv")
 
 -- buffer management
-n("<C-S-l>", cmd("bnext"))
-n("<C-S-h>", cmd("bprevious"))
+n("<C-S-L>", cmd("bnext"))
+n("<C-S-H>", cmd("bprevious"))
 any("<C-S-S>", cmd('lua require("harpoon.mark").toggle_file()'))
 any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'))
 any("<C-L>", cmd('lua require("harpoon.ui").nav_next()'))
@@ -93,7 +93,7 @@ n("n", "nzzzv")
 n("N", "Nzzzv")
 
 -- aliases
-i(-- on new line {}
+i( -- on new line {}
 	"<M-[>",
 	[[{
 }]] .. insert_cmd("O")
@@ -103,9 +103,7 @@ nl("O", "O<ESC>")
 -- }
 
 -- movement {
-nv("<M-k>", "<C-u>zz")
-nv("<M-j>", "<C-d>zz")
-nv("<C-k>", "<C-u>zz", { remap = true }) -- remap to override lsp zero config
+nv("<C-k>", "<C-u>zz") -- doesn't work, had to override inside lsp-zero config
 nv("<C-j>", "<C-d>zz")
 nv("<M-C-K>", "<C-y>2kzz")
 nv("<M-NL>", "<C-e>2jzz")
@@ -155,6 +153,7 @@ any("<C-S-:>", cmd("Neotree close"))
 local telescope_builtin = require("telescope.builtin")
 n("<F5>", telescope_builtin.find_files)
 nl("ff", telescope_builtin.find_files)
+nl("fs", telescope_builtin.lsp_document_symbols)
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
 nl("/", telescope_builtin.current_buffer_fuzzy_find)
@@ -163,23 +162,12 @@ nl("p", telescope_builtin.registers)
 -- }
 
 -- Buffer movement {
+n("<M-k>", cmd("SmartCursorMoveUp"))
+n("<M-j>", cmd("SmartCursorMoveDown"))
 n("<M-l>", cmd("SmartCursorMoveRight"))
 n("<M-h>", cmd("SmartCursorMoveLeft"))
 -- }
 
 -- {
-n("<F33>", function()
-	local run_cmd = vim.g.autorun_cmd
-	local git = require("huy-utils/git")
-	local run_shell = require("huy-utils/run_shell")
-	if run_cmd ~= nil then
-		if git.in_git_repo() then
-			git.run_shell_in_root("popupcmd", { run_cmd })
-		else
-			run_shell.just_run("popupcmd", { run_cmd })
-		end
-	else
-		print("no command yet")
-	end
-end)
+n("<F33>", require("huy-utils/runner").run)
 -- }

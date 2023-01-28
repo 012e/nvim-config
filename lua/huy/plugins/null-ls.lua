@@ -11,6 +11,10 @@ return function()
 		null_ls.builtins.formatting.rustfmt, -- rust
 	}
 
+	local function can_format()
+		return ((vim.g.nofm ~= "true") and (vim.g.nofm ~= true))
+	end
+
 	-- format on save
 	local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
 	null_ls.setup({
@@ -23,7 +27,9 @@ return function()
 					group = augroup,
 					buffer = bufnr,
 					callback = function()
-						vim.lsp.buf.format({ bufnr = bufnr })
+						if can_format() then
+							vim.lsp.buf.format({ bufnr = bufnr })
+						end
 					end,
 				})
 			end

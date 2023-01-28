@@ -15,6 +15,7 @@ require("styling/default")
 
 -- UI {
 set.termguicolors = true
+set.cursorline = true
 set.cmdheight = 1
 set.laststatus = 0
 set.title = true
