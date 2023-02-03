@@ -16,7 +16,7 @@ require("styling/default")
 -- UI {
 set.termguicolors = true
 set.cursorline = true
-set.cmdheight = 1
+set.cmdheight = 0
 set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
@@ -30,10 +30,9 @@ vim.cmd([[set shm+=I]]) -- no welcome screen
 -- misc {
 set.smartcase = true
 set.ignorecase = true
-set.foldmethod = "marker"
 set.mouse = nil
--- set.list = false
--- vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
+set.list = false
+vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
 -- }
 
 -- undo {

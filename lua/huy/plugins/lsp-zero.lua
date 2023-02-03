@@ -8,7 +8,6 @@ return function()
 		"pyright",
 		"rust_analyzer",
 		"ruby_ls",
-		-- "clangd",
 	}
 	local lsp = require("lsp-zero")
 	lsp.preset("lsp-compe")

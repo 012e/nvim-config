@@ -73,7 +73,6 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
-n("<cr>", "zz")
 
 -- save file
 i("<C-Return>", insert_cmd("o"))
@@ -90,7 +89,8 @@ n("<C-S-H>", cmd("bprevious"))
 any("<C-S-S>", cmd('lua require("harpoon.mark").toggle_file()'))
 any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'))
 any("<C-L>", cmd('lua require("harpoon.ui").nav_next()'))
-any("<F29>", cmd('lua require("harpoon.ui").toggle_quick_menu()'))
+any("<F29>", cmd('lua require("harpoon.ui").toggle_quick_menu()')) -- ctrl + f9
+nl("<leader>", cmd('lua require("harpoon.ui").toggle_quick_menu()'))
 
 -- auto center searches
 n("n", "nzzzv")
@@ -149,28 +149,27 @@ v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmo
 -- }
 
 -- Filesys tree {
-any("<C-;>", cmd("Neotree filesystem reveal right"))
-any("<C-S-:>", cmd("Neotree close"))
+any("<C-;>", "<ESC>" .. cmd("Neotree filesystem reveal right"))
+any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
 -- }
 
 -- Telescope {
 local telescope_builtin = require("telescope.builtin")
-n("<F5>", telescope_builtin.find_files)
+n("<F5>", cmd("lua require('telescope').extensions.smart_open.smart_open({cwd_only = true})"))
 nl("ff", telescope_builtin.find_files)
 nl("fs", telescope_builtin.lsp_document_symbols)
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
 nl("fk", telescope_builtin.keymaps)
 nl("/", telescope_builtin.current_buffer_fuzzy_find)
-nl("<F5>", lua("require('telescope').extensions.frecency.frecency({ workspace = 'CWD' })"))
 nl("p", telescope_builtin.registers)
 -- }
 
 -- Buffer movement {
-n("<M-k>", cmd("SmartCursorMoveUp"))
-n("<M-j>", cmd("SmartCursorMoveDown"))
-n("<M-l>", cmd("SmartCursorMoveRight"))
-n("<M-h>", cmd("SmartCursorMoveLeft"))
+nl("k", cmd("SmartCursorMoveUp"))
+nl("j", cmd("SmartCursorMoveDown"))
+nl("l", cmd("SmartCursorMoveRight"))
+nl("h", cmd("SmartCursorMoveLeft"))
 -- }
 
 -- {

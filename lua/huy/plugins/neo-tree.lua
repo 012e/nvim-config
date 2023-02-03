@@ -5,7 +5,7 @@ return function()
 			position = "right",
 			width = 30,
 			mappings = {
-				["<cr>"] = "open",
+				["w"] = "open",
 			},
 		},
 		source_selector = {
