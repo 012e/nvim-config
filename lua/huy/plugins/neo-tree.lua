@@ -5,7 +5,7 @@ return function()
 			position = "right",
 			width = 30,
 			mappings = {
-				["w"] = "open",
+				["p"] = { "toggle_preview", config = { use_float = true } },
 			},
 		},
 		source_selector = {

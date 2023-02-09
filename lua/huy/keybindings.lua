@@ -1,3 +1,5 @@
+local M = {}
+
 -- utils {{{
 local def_opts = { noremap = true, silent = true }
 
@@ -134,10 +136,6 @@ v("<Tab>", ">gv")
 v("<S-Tab>", "<gv")
 -- }
 
--- Lsp {
-n("<F2>", cmd('lua require("renamer").rename()'), { remap = true })
--- }
-
 -- Comment {
 n("<C-_>", function()
 	require("Comment.api").toggle.linewise.current()
@@ -157,6 +155,7 @@ any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
 local telescope_builtin = require("telescope.builtin")
 n("<F5>", cmd("lua require('telescope').extensions.smart_open.smart_open({cwd_only = true})"))
 nl("ff", telescope_builtin.find_files)
+nl("fd", telescope_builtin.diagnostics)
 nl("fs", telescope_builtin.lsp_document_symbols)
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)
@@ -175,3 +174,5 @@ nl("h", cmd("SmartCursorMoveLeft"))
 -- {
 any("<F33>", require("huy-utils/runner").run)
 -- }
+
+return M

@@ -19,25 +19,46 @@ local lazy_opts = {
 
 -- Setup plugins {
 require("lazy").setup({
-	"ThePrimeagen/harpoon",
+	-- ui {{{
+	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
+	{ "stevearc/dressing.nvim", config = myconf("dressing") },
+	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
+	{
+		"lukas-reineke/indent-blankline.nvim",
+		lazy = "VeryLazy",
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+	},
+	{ "lukas-reineke/headlines.nvim", ft = "markdown", config = {} }, -- markdown headlines
+	{
+		"kevinhwang91/nvim-hlslens",
+		event = "VeryLazy",
+		config = myconf("nvim_hlslens"),
+	},
+	-- }}}
+
+	-- movement {{{
+	{ "ThePrimeagen/harpoon", lazy = "VeryLazy" },
+	{ "ggandor/leap.nvim", config = myconf("leap") },
+	-- }}}
+
+	-- misc {{{
 	{ "andymass/vim-matchup", lazy = true },
-	{ "numToStr/Comment.nvim", lazy = "BufEnter", config = {} },
 	{ "tpope/vim-repeat", lazy = true },
 	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
 	{ "mbbill/undotree", cmd = "UndotreeToggle" },
 	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
 	{ "j-hui/fidget.nvim", config = {} },
-	{ "kylechui/nvim-surround", event = "InsertEnter", config = {} },
-	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
 	{
-		"nvim-treesitter/nvim-treesitter",
-		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
-		config = myconf("treesitter"),
+		"mrjones2014/smart-splits.nvim",
+		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
+		config = { silent = true, tmux_integration = false },
 	},
+	-- }}}
+
+	-- telescope {{{
 	{
 		"danielfalk/smart-open.nvim",
-		lazy = true,
 		config = function()
 			require("telescope").load_extension("smart_open")
 		end,
@@ -56,10 +77,14 @@ require("lazy").setup({
 		},
 		config = myconf("telescope"),
 	},
+	-- }}}
+
+	-- core feats {{{
+	{ "jose-elias-alvarez/null-ls.nvim", config = myconf("null-ls") }, -- code formatting / linting
 	{
-		"mrjones2014/smart-splits.nvim",
-		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
-		config = { silent = true, tmux_integration = false },
+		"nvim-treesitter/nvim-treesitter",
+		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
+		config = myconf("treesitter"),
 	},
 	{
 		"nvim-neo-tree/neo-tree.nvim",
@@ -71,48 +96,12 @@ require("lazy").setup({
 		},
 		config = myconf("neo-tree"),
 	},
-	{
-		"kevinhwang91/nvim-hlslens",
-		event = "VeryLazy",
-		config = function()
-			require("hlslens").setup({ nearest_only = true })
+	{ "kylechui/nvim-surround", event = "BufEnter", config = {} },
+	{ "numToStr/Comment.nvim", lazy = "BufEnter", config = {} },
+	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
+	-- }}}
 
-			local kopts = { noremap = true, silent = true }
-
-			vim.api.nvim_set_keymap(
-				"n",
-				"n",
-				[[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>zz]],
-				kopts
-			)
-			vim.api.nvim_set_keymap(
-				"n",
-				"N",
-				[[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>zz]],
-				kopts
-			)
-			vim.api.nvim_set_keymap("n", "*", [[*<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
-			vim.api.nvim_set_keymap("n", "#", [[#<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
-			vim.api.nvim_set_keymap("n", "g*", [[g*<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
-			vim.api.nvim_set_keymap("n", "g#", [[g#<Cmd>lua require('hlslens').start()<CR>zz]], kopts)
-
-			vim.api.nvim_set_keymap("n", "<Leader>l", "<Cmd>noh<CR>", kopts)
-		end,
-	},
-	{
-		"jose-elias-alvarez/null-ls.nvim",
-		config = myconf("null-ls"),
-	},
-	{
-		"lukas-reineke/indent-blankline.nvim",
-		lazy = "VeryLazy",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-	},
-	{
-		"lewis6991/gitsigns.nvim",
-		config = { signcolumn = false, numhl = true },
-	},
-	{
+	{ -- lsp
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {
 			-- LSP Support
@@ -127,22 +116,18 @@ require("lazy").setup({
 			"saadparwaiz1/cmp_luasnip",
 			"hrsh7th/cmp-nvim-lsp",
 			"hrsh7th/cmp-nvim-lua",
+			"hrsh7th/cmp-nvim-lsp-signature-help",
 
 			"L3MON4D3/LuaSnip",
 			"rafamadriz/friendly-snippets",
 		},
 		config = myconf("lsp-zero"),
 	},
-	{
-		"filipdutescu/renamer.nvim",
-		lazy = "VeryLazy",
-		dependencies = { "nvim-lua/plenary.nvim" },
-		config = {},
-	},
+
 	-- themes {{{
 	{
 		"ellisonleao/gruvbox.nvim",
-		-- enabled = false,
+		enabled = false,
 		priority = 100,
 		config = setup_theme("gruvbox"),
 	},
@@ -158,9 +143,16 @@ require("lazy").setup({
 		priority = 100,
 		config = setup_theme("tokyonight-night"),
 	},
+	{
+		"catppuccin/nvim",
+		name = "catppuccin",
+		-- enable = false,
+		priority = 100,
+		config = setup_theme("catppuccin-mocha"),
+	},
 	-- }}}
 }, lazy_opts)
 -- }
 
--- can't config indent blankline in `config = {}`
+-- can't config indent blankline with `config = function() end`
 myconf("indent-blankline")()

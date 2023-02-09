@@ -9,9 +9,11 @@ return function()
 		"rust_analyzer",
 		"ruby_ls",
 	}
+
 	local lsp = require("lsp-zero")
-	lsp.preset("lsp-compe")
+	lsp.preset("recommended")
 	lsp.nvim_workspace()
+
 	lsp.set_preferences({
 		sign_icons = {},
 	})
@@ -22,7 +24,12 @@ return function()
 			local opts = { remap = false, buffer = bufnr }
 			vim.keymap.set(mode, lhs, rhs, opts)
 		end
-		map("n", "<F2>", '<cmd>lua require("renamer").rename()<cr>')
+		map("n", "<leader>cf", "<cmd>TroubleToggle quickfix<cr>")
+		map("n", "<leader>cr", "<cmd>TroubleToggle lsp_references<cr>")
+		map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
+		map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
+		map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
+		map("n", "<leader>ca", "<cmd>TroubleToggle document_diagnostics<cr>")
 		map("n", "<C-k>", "<C-u>zz")
 	end)
 	-- }}}
