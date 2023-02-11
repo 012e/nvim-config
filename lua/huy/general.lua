@@ -7,22 +7,24 @@ global.loaded_netrw = 0
 global.loaded_netrwPlugin = 0
 
 -- spelling
-set.spell = false
+set.spell = true
 set.spelllang = { "en_us" }
 
 -- styling
 require("styling/default")
 
 -- UI {
+set.guicursor = ""
 set.termguicolors = true
 set.cursorline = true
 set.cmdheight = 0
 set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
-set.colorcolumn = "80"
+set.winblend = 0
+-- set.colorcolumn = "80"
 set.number = true
-set.relativenumber = true
+-- set.relativenumber = true
 -- set.signcolumn = 'yes'
 vim.cmd([[set shm+=I]]) -- no welcome screen
 -- }

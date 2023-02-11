@@ -48,7 +48,14 @@ require("lazy").setup({
 	{ "simrat39/symbols-outline.nvim", config = {} },
 	{ "mbbill/undotree", cmd = "UndotreeToggle" },
 	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
-	{ "j-hui/fidget.nvim", config = {} },
+	{
+		"j-hui/fidget.nvim",
+		config = {
+			window = {
+				blend = 0, -- &winblend for the window
+			},
+		},
+	},
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
@@ -101,7 +108,11 @@ require("lazy").setup({
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
 	-- }}}
 
-	{ -- lsp
+	-- lsp {{{
+	-- signature while typing
+	{ "ray-x/lsp_signature.nvim", dependencies = "lsp-zero.nvim", config = {} },
+
+	{
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {
 			-- LSP Support
@@ -116,13 +127,13 @@ require("lazy").setup({
 			"saadparwaiz1/cmp_luasnip",
 			"hrsh7th/cmp-nvim-lsp",
 			"hrsh7th/cmp-nvim-lua",
-			"hrsh7th/cmp-nvim-lsp-signature-help",
 
 			"L3MON4D3/LuaSnip",
 			"rafamadriz/friendly-snippets",
 		},
 		config = myconf("lsp-zero"),
 	},
+	-- }}}
 
 	-- themes {{{
 	{
@@ -148,11 +159,11 @@ require("lazy").setup({
 		name = "catppuccin",
 		-- enable = false,
 		priority = 100,
-		config = setup_theme("catppuccin-mocha"),
+		config = myconf("catppuccin"),
 	},
 	-- }}}
 }, lazy_opts)
 -- }
 
--- can't config indent blankline with `config = function() end`
+-- can't config indent blankline with `config = function() do_something() end`
 myconf("indent-blankline")()

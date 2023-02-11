@@ -10,4 +10,9 @@ return function()
 	vim.keymap.set("n", "yss", "<Plug>Yssurround")
 	vim.keymap.set("n", "ySs", "<Plug>YSsurround")
 	vim.keymap.set("n", "ySS", "<Plug>YSsurround")
+
+	vim.api.nvim_create_autocmd("User", {
+		pattern = "LeapLeave",
+		command = 'execute "normal zz"',
+	})
 end

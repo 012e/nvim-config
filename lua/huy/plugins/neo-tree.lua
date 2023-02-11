@@ -6,6 +6,7 @@ return function()
 			width = 30,
 			mappings = {
 				["p"] = { "toggle_preview", config = { use_float = true } },
+				["w"] = "open",
 			},
 		},
 		source_selector = {
