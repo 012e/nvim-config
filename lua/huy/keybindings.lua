@@ -75,6 +75,7 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
+nl("cf", require("huy-utils/null-ls-format"))
 
 -- save file
 i("<C-Return>", insert_cmd("o"))
@@ -104,6 +105,14 @@ i( -- on new line {}
 	[[{
 }]] .. insert_cmd("O")
 )
+i("<M-;>", "<C-o>A;<ESC>")
+n("<M-;>", "A;<ESC>");
+i("<M-,>", "<C-o>A,<ESC>")
+n("<M-,>", "A,<ESC>")
+i("<M-x>", "<C-o>A<BS>")
+n("<M-x>", "$x")
+i("<M-a>", "<C-o>A")
+
 nl("o", "o<ESC>")
 nl("O", "O<ESC>")
 -- }
@@ -115,6 +124,8 @@ nv("<M-C-K>", "<C-y>2kzz")
 nv("<M-NL>", "<C-e>2jzz")
 nv("{", "{zz")
 nv("}", "}zz")
+nv("<M-k>", "kkzz")
+nv("<M-j>", "jjzz")
 
 -- insert mode movements {
 i("<C-l>", insert_cmd("l"))
@@ -146,6 +157,12 @@ end)
 v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>")
 -- }
 
+-- Treesitter keybindings {
+nl("ct", require('treesj').toggle)
+nl("cs", require('treesj').split)
+nl("cj", require('treesj').join)
+-- }
+
 -- Filesys tree {
 any("<C-;>", "<ESC>" .. cmd("Neotree filesystem reveal right"))
 any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
@@ -153,7 +170,7 @@ any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
 
 -- Telescope {
 local telescope_builtin = require("telescope.builtin")
-n("<F5>", cmd("lua require('telescope').extensions.smart_open.smart_open({cwd_only = true})"))
+n("<F5>", cmd("Find"))
 nl("ff", telescope_builtin.find_files)
 nl("fd", telescope_builtin.diagnostics)
 nl("fs", telescope_builtin.lsp_document_symbols)

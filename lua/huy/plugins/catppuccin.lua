@@ -1,13 +1,13 @@
 return function()
 	require("catppuccin").setup({
-		transparent_background = true,
+		transparent_background = false,
 		show_end_of_buffer = false,
 		integrations = {
 			fidget = true,
 			gitsigns = true,
 			harpoon = true,
 			leap = true,
-			lsp_trouble = true,
+			-- lsp_trouble = true,
 			markdown = true,
 			mason = true,
 			neotree = true,
