@@ -1,3 +1,5 @@
+-- vim:fileencoding=utf-8:foldmethod=marker
+
 local function myconf(plugin)
 	return require("huy/plugins/" .. plugin)
 end
@@ -11,51 +13,51 @@ end
 local lazy_opts = {
 	defaults = {},
 	performance = {
-		cache = {
-			enabled = true,
-		},
+		cache = { enabled = true },
 	},
 }
 
--- Setup plugins {
+-- Setup plugins
 require("lazy").setup({
 	-- ui {{{
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
-	{ "stevearc/dressing.nvim", config = myconf("dressing") },
-	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
+	{ "stevearc/dressing.nvim",  config = myconf("dressing") },
+	{ "folke/trouble.nvim",      lazy = "VeryLazy" }, -- better looking lsp popups
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		lazy = "VeryLazy",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
 	},
-	{ "lukas-reineke/headlines.nvim", ft = "markdown", config = {} }, -- markdown headlines
 	{
 		"kevinhwang91/nvim-hlslens",
 		event = "VeryLazy",
-		config = myconf("nvim_hlslens"),
+		config = myconf("nvim-hlslens"),
+	},
+	-- }}}
+
+	-- debugging {{{
+	{
+		"mfussenegger/nvim-dap",
+		-- config = myconf("dapconfig"),
+	},
+	{
+		"rcarriga/nvim-dap-ui",
+		dependencies = "mfussenegger/nvim-dap",
 	},
 	-- }}}
 
 	-- movement {{{
-	{ "ThePrimeagen/harpoon", lazy = "VeryLazy" },
-	{ "ggandor/leap.nvim", config = myconf("leap") },
+	{ "ThePrimeagen/harpoon",          lazy = "VeryLazy" },
+	{ "ggandor/leap.nvim",             config = myconf("leap") },
 	-- }}}
 
 	-- misc {{{
-	{ "andymass/vim-matchup", lazy = true },
-	{ "tpope/vim-repeat", lazy = true },
-	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
+	{ "andymass/vim-matchup",          lazy = true },
+	{ "tpope/vim-repeat",              lazy = true },
+	{ "junegunn/vim-easy-align",       cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
-	{ "mbbill/undotree", cmd = "UndotreeToggle" },
-	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
-	{
-		"j-hui/fidget.nvim",
-		config = {
-			window = {
-				blend = 0, -- &winblend for the window
-			},
-		},
-	},
+	{ "mbbill/undotree",               cmd = "UndotreeToggle" },
+	{ "luukvbaal/stabilize.nvim",      lazy = "VeryLazy",      config = {} },
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
@@ -87,7 +89,8 @@ require("lazy").setup({
 	-- }}}
 
 	-- core feats {{{
-	{ "jose-elias-alvarez/null-ls.nvim", config = myconf("null-ls") }, -- code formatting / linting
+	-- { "jose-elias-alvarez/null-ls.nvim", config = myconf("null-ls") }, -- code formatting / linting
+	{ "mhartington/formatter.nvim", config = myconf("formatter") },
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
@@ -103,16 +106,18 @@ require("lazy").setup({
 		},
 		config = myconf("neo-tree"),
 	},
-	{ "kylechui/nvim-surround", event = "BufEnter", config = {} },
-	{ "numToStr/Comment.nvim", lazy = "BufEnter", config = {} },
-	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
+	{ "kylechui/nvim-surround",     event = "BufEnter",          config = {} },
+	{ "numToStr/Comment.nvim",      lazy = "BufEnter",           config = {} },
+	-- { "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
 	-- }}}
 
 	-- lsp {{{
-	-- signature while typing
-	{ "ray-x/lsp_signature.nvim", dependencies = "lsp-zero.nvim", config = {} },
+	{ -- signature while typing
+		"ray-x/lsp_signature.nvim",
+		config = { floating_window = false, hint_prefix = "❓" },
+	},
 
-	{
+	{ -- lsp setup
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {
 			-- LSP Support
@@ -163,7 +168,8 @@ require("lazy").setup({
 	},
 	-- }}}
 }, lazy_opts)
--- }
 
+-- Special config initializations
+myconf("dapconfig")()
 -- can't config indent blankline with `config = function() do_something() end`
 myconf("indent-blankline")()
