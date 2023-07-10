@@ -8,7 +8,8 @@ function M.get_git_root()
 end
 
 function M.in_git_repo()
-	return (run_shell.get_exit_code_sync("git rev-parse --is-inside-work-tree") == 0)
+	local command = "git rev-parse --is-inside-work-tree > /dev/null 2>&1"
+	return run_shell.get_exit_code_sync(command) == 0
 end
 
 function M.run_shell_in_root(cmd, arguments)
