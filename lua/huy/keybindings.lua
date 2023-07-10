@@ -57,7 +57,7 @@ end
 local function cmd(command)
 	return "<cmd>" .. command .. "<cr>"
 end
-
+--
 local function lua(command)
 	return cmd("lua " .. command)
 end
@@ -155,12 +155,6 @@ i("<C-_>", function()
 	require("Comment.api").toggle.linewise.current()
 end)
 v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>")
--- }
-
--- Treesitter keybindings {
-nl("ct", require('treesj').toggle)
-nl("cs", require('treesj').split)
-nl("cj", require('treesj').join)
 -- }
 
 -- Filesys tree {
