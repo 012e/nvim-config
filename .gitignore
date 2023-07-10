@@ -1,0 +1,3 @@
+debuggers/*
+debuggers/*/*
+!debuggers/get_cpp.sh
