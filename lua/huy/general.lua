@@ -7,16 +7,15 @@ global.loaded_netrw = 0
 global.loaded_netrwPlugin = 0
 
 -- spelling
-set.spell = true
+set.spell = false
 set.spelllang = { "en_us" }
 
 -- styling
 require("styling/default")
 
 -- UI {
-set.guicursor = ""
-set.termguicolors = true
-set.cursorline = true
+-- set.guicursor = ""
+vim.o.termguicolors = false
 set.cmdheight = 0
 set.laststatus = 0
 set.title = true
@@ -24,7 +23,7 @@ set.titlestring = "%t%m%r [%l/%L]"
 set.winblend = 0
 -- set.colorcolumn = "80"
 set.number = true
--- set.relativenumber = true
+set.relativenumber = true
 -- set.signcolumn = 'yes'
 vim.cmd([[set shm+=I]]) -- no welcome screen
 -- }
@@ -32,7 +31,7 @@ vim.cmd([[set shm+=I]]) -- no welcome screen
 -- misc {
 set.smartcase = true
 set.ignorecase = true
-set.mouse = nil
+set.mouse = "a"
 set.list = false
 vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
 -- }
@@ -46,4 +45,5 @@ vim.opt.undofile = true
 
 -- vim.cmd {
 vim.cmd("autocmd BufEnter * set formatoptions-=cro") -- disable auto comment
+vim.cmd("set fcs=eob:\\ ")
 -- }
