@@ -10,4 +10,8 @@ function M.exists(name)
 	end
 end
 
+function M.get_file_name()
+	return vim.fn.expand('%')
+end
+
 return M
