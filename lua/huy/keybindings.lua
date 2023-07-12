@@ -75,7 +75,7 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
-nl("cf", require("huy-utils/null-ls-format"))
+nl("cf", cmd("Format"))
 
 -- save file
 i("<C-Return>", insert_cmd("o"))

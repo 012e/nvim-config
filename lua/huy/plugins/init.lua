@@ -81,8 +81,8 @@ require("lazy").setup({
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
-			-- { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
-			{ "nvim-telescope/telescope-fzy-native.nvim" },
+			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+			-- { "nvim-telescope/telescope-fzy-native.nvim" },
 		},
 		config = myconf("telescope"),
 	},
@@ -112,11 +112,6 @@ require("lazy").setup({
 	-- }}}
 
 	-- lsp {{{
-	{ -- signature while typing
-		"ray-x/lsp_signature.nvim",
-		config = { floating_window = false, hint_prefix = "❓" },
-	},
-
 	{ -- lsp setup
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {

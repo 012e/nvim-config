@@ -1,13 +1,13 @@
 return function()
 	local my_lsp_servers = {
-		"sumneko_lua",
+		"lua_ls",
 		"gopls",
 		"html",
 		"cssls",
 		"tsserver",
 		"pyright",
 		"rust_analyzer",
-		"ruby_ls",
+		"ocamllsp",
 	}
 
 	local lsp = require("lsp-zero")
@@ -24,7 +24,9 @@ return function()
 			local opts = { remap = false, buffer = bufnr }
 			vim.keymap.set(mode, lhs, rhs, opts)
 		end
-		map("n", "<leader>cf", "<cmd>TroubleToggle quickfix<cr>")
+
+		map({ "n", "i" }, "<C-f>", vim.diagnostic.open_float)
+		-- map("n", "<leader>cf", "<cmd>TroubleToggle quickfix<cr>")
 		map("n", "<leader>cr", "<cmd>TroubleToggle lsp_references<cr>")
 		map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
 		map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
@@ -41,6 +43,9 @@ return function()
 	local cmp = require("cmp")
 	local cmp_config = lsp.defaults.cmp_config({
 		mapping = cmp.mapping.preset.insert({
+			["<CR>"] = vim.NIL,
+			["<M-k>"] = cmp.mapping.scroll_docs(-4),
+			["<M-j>"] = cmp.mapping.scroll_docs(4),
 			["<C-k>"] = cmp.mapping.select_prev_item(),
 			["<C-j>"] = cmp.mapping(function()
 				if cmp.get_selected_entry() == nil then
@@ -67,8 +72,11 @@ return function()
 				end
 			end),
 		}),
+		experimental = {
+			ghost_text = true,
+		},
 	})
-	cmp_config["mapping"]["<CR>"] = nil
+	cmp_config["<CR>"] = nil
 	cmp.setup(cmp_config)
 	-- }}}
 
