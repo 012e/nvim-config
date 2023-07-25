@@ -21,7 +21,7 @@ end
 
 function M.update_autorun_cmd()
 	utils.just_input(
-		{ prompt = "Autorun command for this filetype (" .. utils.get_filetype() .. ")? ", default = vim.g.autorun_cmd },
+		{ prompt = " Autorun command for this filetype (" .. utils.get_filetype() .. ")? ", default = vim.g.autorun_cmd },
 		function(cmd)
 			if not_blank(cmd) then
 				vim.g.autorun_cmd = cmd
@@ -34,7 +34,7 @@ function M.update_autorun_cmd()
 end
 
 function M.update_autorun_cmd_silent()
-	utils.just_input({ prompt = "Run commands silently? ", default = vim.g.autorun_cmd_silent }, function(input)
+	utils.just_input({ prompt = " Run commands silently (Y/n)? ", default = vim.g.autorun_cmd_silent }, function(input)
 		if is_positive(input) then
 			vim.g.autorun_cmd_silent = true
 		end

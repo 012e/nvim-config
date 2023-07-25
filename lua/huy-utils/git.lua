@@ -16,6 +16,10 @@ function M.run_shell_in_root(cmd, arguments)
 	run_shell.run(cmd, arguments, M.get_git_root())
 end
 
+function M.just_run_shell_in_root(cmd, arguments)
+	run_shell.run(cmd, arguments, M.get_git_root())
+end
+
 function M.git_root_contains(name)
 	return fs.exists(M.get_git_root .. name)
 end
