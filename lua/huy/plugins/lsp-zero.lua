@@ -26,13 +26,16 @@ return function()
 		end
 
 		map({ "n", "i" }, "<C-f>", vim.diagnostic.open_float)
-		-- map("n", "<leader>cf", "<cmd>TroubleToggle quickfix<cr>")
+		map("n", "<leader>cq", "<cmd>TroubleToggle quickfix<cr>")
 		map("n", "<leader>cr", "<cmd>TroubleToggle lsp_references<cr>")
 		map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
 		map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
 		map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
-		map("n", "<leader>ca", "<cmd>TroubleToggle document_diagnostics<cr>")
+		map("n", "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<cr>")
 		map("n", "<C-k>", "<C-u>zz")
+
+    map("n", "[e", vim.diagnostic.goto_prev)
+    map("n", "]e", vim.diagnostic.goto_next)
 	end)
 	-- }}}
 
@@ -43,7 +46,10 @@ return function()
 	local cmp = require("cmp")
 	local cmp_config = lsp.defaults.cmp_config({
 		mapping = cmp.mapping.preset.insert({
-			["<CR>"] = vim.NIL,
+      ["<CR>"] = function() print("fucK") end,
+      ["<cr>"] = function() print("fucK") end,
+      ["<Cr>"] = function() print("fucK") end,
+      ["<cR>"] = function() print("fucK") end,
 			["<M-k>"] = cmp.mapping.scroll_docs(-4),
 			["<M-j>"] = cmp.mapping.scroll_docs(4),
 			["<C-k>"] = cmp.mapping.select_prev_item(),
@@ -76,7 +82,7 @@ return function()
 			ghost_text = true,
 		},
 	})
-	cmp_config["<CR>"] = nil
+	cmp_config["mapping"]["<CR>"] = nil
 	cmp.setup(cmp_config)
 	-- }}}
 
