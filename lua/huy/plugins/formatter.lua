@@ -19,6 +19,21 @@ return function()
 			python = {
 				require("formatter.filetypes.python").black,
 			},
+			go = {
+				require("formatter.filetypes.go").goimports,
+			},
+			javascript = {
+				require("formatter.filetypes.javascript").prettier,
+			},
+			typescript = {
+				require("formatter.filetypes.typescript").prettier,
+			},
+			jsonc = {
+				require("formatter.filetypes.json").prettier,
+			},
+			json = {
+				require("formatter.filetypes.json").prettier,
+			},
 
 			-- Use the special "*" filetype for defining formatter configurations on
 			-- any filetype
