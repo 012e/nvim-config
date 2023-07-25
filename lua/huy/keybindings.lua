@@ -109,9 +109,6 @@ i("<M-;>", "<C-o>A;<ESC>")
 n("<M-;>", "A;<ESC>");
 i("<M-,>", "<C-o>A,<ESC>")
 n("<M-,>", "A,<ESC>")
-i("<M-x>", "<C-o>A<BS>")
-n("<M-x>", "$x")
-i("<M-a>", "<C-o>A")
 
 nl("o", "o<ESC>")
 nl("O", "O<ESC>")
@@ -185,5 +182,10 @@ nl("h", cmd("SmartCursorMoveLeft"))
 -- {
 any("<F33>", require("huy-utils/runner").run)
 -- }
+
+-- insert mode editing {{{
+i("<M-l>", insert_cmd("A"))
+i("<M-h>", insert_cmd("I"))
+-- }}}
 
 return M

@@ -16,12 +16,13 @@ require("styling/default")
 -- UI {
 -- set.guicursor = ""
 vim.o.termguicolors = false
-set.cmdheight = 0
+set.wrap = false
+set.cmdheight = 1
 set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
 set.winblend = 0
--- set.colorcolumn = "80"
+set.colorcolumn = "80"
 set.number = true
 set.relativenumber = true
 -- set.signcolumn = 'yes'
