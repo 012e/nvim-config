@@ -21,8 +21,8 @@ local lazy_opts = {
 require("lazy").setup({
 	-- ui {{{
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
-	{ "stevearc/dressing.nvim",  config = myconf("dressing") },
-	{ "folke/trouble.nvim",      lazy = "VeryLazy" }, -- better looking lsp popups
+	{ "stevearc/dressing.nvim", config = myconf("dressing") },
+	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		lazy = "VeryLazy",
@@ -47,17 +47,17 @@ require("lazy").setup({
 	-- }}}
 
 	-- movement {{{
-	{ "ThePrimeagen/harpoon",          lazy = "VeryLazy" },
-	{ "ggandor/leap.nvim",             config = myconf("leap") },
+	{ "ThePrimeagen/harpoon", lazy = "VeryLazy" },
+	{ "ggandor/leap.nvim", config = myconf("leap") },
 	-- }}}
 
 	-- misc {{{
-	{ "andymass/vim-matchup",          lazy = true },
-	{ "tpope/vim-repeat",              lazy = true },
-	{ "junegunn/vim-easy-align",       cmd = "EasyAlign" },
+	{ "andymass/vim-matchup", lazy = true },
+	{ "tpope/vim-repeat", lazy = true },
+	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
 	{ "simrat39/symbols-outline.nvim", config = {} },
-	{ "mbbill/undotree",               cmd = "UndotreeToggle" },
-	{ "luukvbaal/stabilize.nvim",      lazy = "VeryLazy",      config = {} },
+	{ "mbbill/undotree", cmd = "UndotreeToggle" },
+	{ "luukvbaal/stabilize.nvim", lazy = "VeryLazy", config = {} },
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
@@ -89,7 +89,6 @@ require("lazy").setup({
 	-- }}}
 
 	-- core feats {{{
-	-- { "jose-elias-alvarez/null-ls.nvim", config = myconf("null-ls") }, -- code formatting / linting
 	{ "mhartington/formatter.nvim", config = myconf("formatter") },
 	{
 		"nvim-treesitter/nvim-treesitter",
@@ -106,9 +105,9 @@ require("lazy").setup({
 		},
 		config = myconf("neo-tree"),
 	},
-	{ "kylechui/nvim-surround",     event = "BufEnter",          config = {} },
-	{ "numToStr/Comment.nvim",      lazy = "BufEnter",           config = {} },
-	-- { "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
+	{ "kylechui/nvim-surround", event = "BufEnter", config = {} },
+	{ "numToStr/Comment.nvim", lazy = "BufEnter", config = {} },
+	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
 	-- }}}
 
 	-- lsp {{{
