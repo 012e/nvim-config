@@ -7,7 +7,6 @@ return function()
 		"tsserver",
 		"pyright",
 		"rust_analyzer",
-		"ocamllsp",
 	}
 
 	local lsp = require("lsp-zero")

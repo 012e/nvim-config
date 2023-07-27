@@ -111,6 +111,11 @@ require("lazy").setup({
 	-- }}}
 
 	-- lsp {{{
+  {
+    "williamboman/mason-lspconfig.nvim",
+    dependencies = "williamboman/mason.nvim",
+    config = myconf("mason-lspconfig")
+  },
 	{ -- lsp setup
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {
