@@ -161,9 +161,9 @@ any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
 
 -- Telescope {
 local telescope_builtin = require("telescope.builtin")
-n("<F5>", cmd("Find"))
+-- n("<F5>", cmd("Find"))
 nl("ff", telescope_builtin.find_files)
-nl("fd", telescope_builtin.diagnostics)
+nl("ce", telescope_builtin.diagnostics)
 nl("fs", telescope_builtin.lsp_document_symbols)
 nl("fg", telescope_builtin.live_grep)
 nl("fb", telescope_builtin.buffers)

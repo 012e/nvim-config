@@ -34,6 +34,9 @@ return function()
 			json = {
 				require("formatter.filetypes.json").prettier,
 			},
+			yaml = {
+				require("formatter.filetypes.yaml").yamlfmt,
+			},
 
 			-- Use the special "*" filetype for defining formatter configurations on
 			-- any filetype

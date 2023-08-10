@@ -3,6 +3,10 @@ return function()
 		transparent_background = false,
 		show_end_of_buffer = false,
 		integrations = {
+			dap = {
+				enabled = true,
+				enable_ui = true, -- enable nvim-dap-ui
+			},
 			fidget = true,
 			gitsigns = true,
 			harpoon = true,

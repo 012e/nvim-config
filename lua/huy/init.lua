@@ -1,3 +1,4 @@
+vim.loader.enable()
 require("huy/general")
 require("huy/plugins")
 require("huy/keybindings")

@@ -18,7 +18,7 @@ require("styling/default")
 vim.o.termguicolors = false
 set.wrap = false
 set.cmdheight = 1
-set.laststatus = 0
+-- set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
 set.winblend = 0

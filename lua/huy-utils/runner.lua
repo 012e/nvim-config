@@ -4,15 +4,15 @@ local run_shell = require("huy-utils/run_shell")
 
 local M = {}
 
-local function is_positive(target)
-	return target == "true"
-		or target == true
-		or target == 1
-		or target == "1"
-		or target == "y"
-		or target == "yes"
-		or target == "\n"
-		or target == ""
+local function is_positive(s)
+	return s == "true"
+		or s == true
+		or s == 1
+		or s == "1"
+		or s == "y"
+		or s == "yes"
+		or s == "\n"
+		or s == ""
 end
 
 local function not_blank(target)
@@ -55,9 +55,9 @@ function M.run()
 	end
 
 	if git.in_git_repo() then
-		git.run_shell_in_root("popupcmd", cmd)
+		git.run_shell_in_root("tmux_popupcmd", cmd)
 	else
-		run_shell.just_run("popupcmd", cmd)
+		run_shell.just_run("tmux_popupcmd", cmd)
 	end
 end
 

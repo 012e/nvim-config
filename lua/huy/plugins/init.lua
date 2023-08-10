@@ -22,6 +22,11 @@ require("lazy").setup({
 	-- ui {{{
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
 	{ "stevearc/dressing.nvim", config = myconf("dressing") },
+	{
+		"nvim-lualine/lualine.nvim",
+		config = myconf("lualine"),
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+	},
 	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
 	{
 		"lukas-reineke/indent-blankline.nvim",
@@ -52,6 +57,7 @@ require("lazy").setup({
 	-- }}}
 
 	-- misc {{{
+	{ "alaviss/nim.nvim", ft = "nim" },
 	{ "andymass/vim-matchup", lazy = true },
 	{ "tpope/vim-repeat", lazy = true },
 	{ "junegunn/vim-easy-align", cmd = "EasyAlign" },
@@ -66,17 +72,17 @@ require("lazy").setup({
 	-- }}}
 
 	-- telescope {{{
-	{
-		"danielfalk/smart-open.nvim",
-		config = function()
-			require("telescope").load_extension("smart_open")
-		end,
-		dependencies = {
-			"kkharji/sqlite.lua",
-			"nvim-telescope/telescope.nvim",
-			"nvim-telescope/telescope-fzy-native.nvim",
-		},
-	},
+	-- {
+	-- 	"danielfalk/smart-open.nvim",
+	-- 	config = function()
+	-- 		require("telescope").load_extension("smart_open")
+	-- 	end,
+	-- 	dependencies = {
+	-- 		"kkharji/sqlite.lua",
+	-- 		"nvim-telescope/telescope.nvim",
+	-- 		"nvim-telescope/telescope-fzy-native.nvim",
+	-- 	},
+	-- },
 	{
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
@@ -111,11 +117,17 @@ require("lazy").setup({
 	-- }}}
 
 	-- lsp {{{
-  {
-    "williamboman/mason-lspconfig.nvim",
-    dependencies = "williamboman/mason.nvim",
-    config = myconf("mason-lspconfig")
-  },
+	-- {
+	--   "ray-x/lsp_signature.nvim",
+	--   event = "VeryLazy",
+	--   opts = {},
+	--   config = myconf("lsp_signature")
+	-- },
+	{
+		"williamboman/mason-lspconfig.nvim",
+		dependencies = "williamboman/mason.nvim",
+		config = myconf("mason-lspconfig"),
+	},
 	{ -- lsp setup
 		"VonHeikemen/lsp-zero.nvim",
 		dependencies = {

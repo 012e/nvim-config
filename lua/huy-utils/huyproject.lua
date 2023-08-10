@@ -1,6 +1,5 @@
 local fs = require("huy-utils/fs")
 local git = require("huy-utils/git")
-local utils = require("huy-utils")
 
 M = {}
 
