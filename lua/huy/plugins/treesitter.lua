@@ -11,17 +11,9 @@ return function()
 					return true
 				end
 			end,
-			additional_vim_regex_highlighting = true,
+			additional_vim_regex_highlighting = false,
 		},
 		indent = { enable = true },
-		rainbow = {
-			enable = true,
-			-- disable = { "jsx", "cpp" }, list of languages you want to disable the plugin for
-			extended_mode = true, -- Also highlight non-bracket delimiters like html tags, boolean or table: lang -> boolean
-			max_file_lines = nil, -- Do not enable for files with more than n lines, int
-			-- colors = {}, -- table of hex strings
-			-- termcolors = {} -- table of colour name strings
-		},
 		matchup = { enabled = true },
 		incremental_selection = {
 			enable = true,
@@ -33,6 +25,15 @@ return function()
 			},
 		},
 		textobjects = {
+			lsp_interop = {
+				enable = true,
+				border = "none",
+				floating_preview_opts = {},
+				peek_definition_code = {
+					["<leader>cp"] = "@function.outer",
+					["<leader>cP"] = "@class.outer",
+				},
+			},
 			select = {
 				enable = true,
 				lookahead = true, -- Automatically jump forward to textobj, similar to targets.vim
@@ -53,7 +54,7 @@ return function()
 				enable = true,
 				set_jumps = true, -- whether to set jumps in the jumplist
 				goto_next_start = {
-					["]m"] = "@function.outer",
+					["]f"] = "@function.outer",
 					["]]"] = "@class.outer",
 				},
 				goto_next_end = {
@@ -61,7 +62,7 @@ return function()
 					["]["] = "@class.outer",
 				},
 				goto_previous_start = {
-					["[m"] = "@function.outer",
+					["[f"] = "@function.outer",
 					["[["] = "@class.outer",
 				},
 				goto_previous_end = {
@@ -72,10 +73,10 @@ return function()
 			swap = {
 				enable = true,
 				swap_next = {
-					["<leader>a"] = "@parameter.inner",
+					["<leader>>"] = "@parameter.inner",
 				},
 				swap_previous = {
-					["<leader>A"] = "@parameter.inner",
+					["<leader><"] = "@parameter.inner",
 				},
 			},
 		},
