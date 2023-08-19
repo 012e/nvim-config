@@ -2,10 +2,6 @@ return function()
 	local my_lsp_servers = {
 		"rust_analyzer",
 		"gopls",
-		-- "goimports",
-		-- "black",
-		-- "pylyzer",
-		-- "jdtls",
 		"lua_ls",
 		"gopls",
 		"html",
