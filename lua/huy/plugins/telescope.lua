@@ -1,6 +1,9 @@
 return function()
 	require("telescope").setup({
 		defaults = {
+			defaults = {
+				path_display = { "smart" },
+			},
 			mappings = {
 				i = {
 					["<ESC>"] = require("telescope.actions").close,

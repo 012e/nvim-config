@@ -21,18 +21,7 @@ local lazy_opts = {
 require("lazy").setup({
 	-- ui {{{
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
-	{ "stevearc/dressing.nvim", config = myconf("dressing") },
-	{
-		"nvim-lualine/lualine.nvim",
-		config = myconf("lualine"),
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-	},
 	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
-	{
-		"lukas-reineke/indent-blankline.nvim",
-		lazy = "VeryLazy",
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-	},
 	{
 		"kevinhwang91/nvim-hlslens",
 		event = "VeryLazy",
@@ -53,7 +42,6 @@ require("lazy").setup({
 
 	-- movement {{{
 	{ "ThePrimeagen/harpoon", lazy = "VeryLazy" },
-	{ "ggandor/leap.nvim", config = myconf("leap") },
 	-- }}}
 
 	-- misc {{{
@@ -71,18 +59,6 @@ require("lazy").setup({
 	},
 	-- }}}
 
-	-- telescope {{{
-	-- {
-	-- 	"danielfalk/smart-open.nvim",
-	-- 	config = function()
-	-- 		require("telescope").load_extension("smart_open")
-	-- 	end,
-	-- 	dependencies = {
-	-- 		"kkharji/sqlite.lua",
-	-- 		"nvim-telescope/telescope.nvim",
-	-- 		"nvim-telescope/telescope-fzy-native.nvim",
-	-- 	},
-	-- },
 	{
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
@@ -102,6 +78,12 @@ require("lazy").setup({
 		config = myconf("treesitter"),
 	},
 	{
+		"tamago324/lir.nvim",
+		dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
+		config = { devicon = { enable = true } },
+	},
+	{ "tamago324/lir-git-status.nvim", config = {} },
+	{
 		"nvim-neo-tree/neo-tree.nvim",
 		cmd = { "Neotree" },
 		dependencies = {
@@ -117,12 +99,6 @@ require("lazy").setup({
 	-- }}}
 
 	-- lsp {{{
-	-- {
-	--   "ray-x/lsp_signature.nvim",
-	--   event = "VeryLazy",
-	--   opts = {},
-	--   config = myconf("lsp_signature")
-	-- },
 	{
 		"williamboman/mason-lspconfig.nvim",
 		dependencies = "williamboman/mason.nvim",
@@ -182,5 +158,3 @@ require("lazy").setup({
 
 -- Special config initializations
 myconf("dapconfig")()
--- can't config indent blankline with `config = function() do_something() end`
-myconf("indent-blankline")()

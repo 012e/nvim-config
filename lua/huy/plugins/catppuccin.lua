@@ -21,10 +21,6 @@ return function()
 				-- style = "nvchad"
 			},
 			cmp = true,
-			indent_blankline = {
-				enabled = true,
-				colored_indent_levels = true,
-			},
 			native_lsp = {
 				enabled = true,
 			},
