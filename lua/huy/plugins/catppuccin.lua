@@ -11,12 +11,15 @@ return function()
 			gitsigns = true,
 			harpoon = true,
 			leap = true,
-			-- lsp_trouble = true,
+			lsp_trouble = true,
 			markdown = true,
 			mason = true,
 			neotree = true,
-			telescope = true,
 			treesitter = true,
+			telescope = {
+				enabled = true,
+				-- style = "nvchad"
+			},
 			cmp = true,
 			indent_blankline = {
 				enabled = true,
