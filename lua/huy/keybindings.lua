@@ -130,6 +130,7 @@ i("<C-h>", insert_cmd("h"))
 -- }
 
 -- clipboard {
+n("gp", "`[v`]")
 n("<C-c>", '"+yy<CMD>echo "copied line"<cr>')
 i("<C-c>", '<ESC>"+yy<CMD>echo "copied line"<cr>a')
 v("<C-c>", '"+y' .. cmd('echo "copied selection"<cr>'))
@@ -155,20 +156,28 @@ v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmo
 -- }
 
 -- Filesys tree {
-any("<C-;>", "<ESC>" .. cmd("Neotree filesystem reveal right"))
-any("<C-S-:>", "<ESC>" .. cmd("Neotree close"))
+any("<C-;>", "<ESC>" .. cmd("Neotree filesystem reveal position=float toggle"))
 -- }
 
 -- Telescope {
+local telescope_default_theme = require("telescope.themes").get_dropdown({ previewer = false })
 local telescope_builtin = require("telescope.builtin")
 -- n("<F5>", cmd("Find"))
-nl("ff", telescope_builtin.find_files)
-nl("ce", telescope_builtin.diagnostics)
-nl("fs", telescope_builtin.lsp_document_symbols)
-nl("fg", telescope_builtin.live_grep)
-nl("fb", telescope_builtin.buffers)
-nl("fk", telescope_builtin.keymaps)
 nl("/", telescope_builtin.current_buffer_fuzzy_find)
+nl("ce", telescope_builtin.diagnostics)
+nl("cs", telescope_builtin.lsp_document_symbols)
+nl("fb", telescope_builtin.buffers)
+nl("ff", function() 
+	if require("huy-utils.git").in_git_repo() then
+		telescope_builtin.git_files(telescope_default_theme)
+	else
+		telescope_builtin.find_files(telescope_default_theme)
+	end
+end)
+nl("fF", "<cmd>Telescope find_files previewer=false hidden=true<cr>")
+nl("fg", function() telescope_builtin.git_files(telescope_default_theme) end)
+nl("fk", telescope_builtin.keymaps)
+nl("fr", telescope_builtin.live_grep)
 nl("p", telescope_builtin.registers)
 -- }
 
