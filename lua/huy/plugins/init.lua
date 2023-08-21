@@ -82,7 +82,6 @@ require("lazy").setup({
 		dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
 		config = { devicon = { enable = true } },
 	},
-	{ "tamago324/lir-git-status.nvim", config = {} },
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		cmd = { "Neotree" },
