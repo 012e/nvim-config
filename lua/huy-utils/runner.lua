@@ -5,14 +5,7 @@ local run_shell = require("huy-utils/run_shell")
 local M = {}
 
 local function is_positive(s)
-	return s == "true"
-		or s == true
-		or s == 1
-		or s == "1"
-		or s == "y"
-		or s == "yes"
-		or s == "\n"
-		or s == ""
+	return s == "true" or s == true or s == 1 or s == "1" or s == "y" or s == "yes" or s == "\n" or s == ""
 end
 
 local function not_blank(target)
@@ -21,7 +14,10 @@ end
 
 function M.update_autorun_cmd()
 	utils.just_input(
-		{ prompt = " Autorun command for this filetype (" .. utils.get_filetype() .. ")? ", default = vim.g.autorun_cmd },
+		{
+			prompt = " Autorun command for this filetype (" .. utils.get_filetype() .. ")? ",
+			default = vim.g.autorun_cmd,
+		},
 		function(cmd)
 			if not_blank(cmd) then
 				vim.g.autorun_cmd = cmd
@@ -34,11 +30,12 @@ function M.update_autorun_cmd()
 end
 
 function M.update_autorun_cmd_silent()
-	utils.just_input({ prompt = " Run commands silently (Y/n)? ", default = vim.g.autorun_cmd_silent }, function(input)
-		if is_positive(input) then
-			vim.g.autorun_cmd_silent = true
-		end
-	end)
+	if vim.g.autorun_cmd_silent then
+		print("Commands will not be ran silently!")
+  else
+    print("Commands will be ran silently!")
+	end
+  vim.g.autorun_cmd_silent = not vim.g.autorun_cmd_silent
 end
 
 function M.run()
