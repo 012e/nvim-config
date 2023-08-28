@@ -23,10 +23,10 @@ return function()
 				require("formatter.filetypes.go").goimports,
 			},
 			javascript = {
-				require("formatter.filetypes.javascript").prettier,
+				require("formatter.filetypes.javascript").clangformat,
 			},
 			typescript = {
-				require("formatter.filetypes.typescript").prettier,
+				require("formatter.filetypes.typescript").clangformat,
 			},
 			jsonc = {
 				require("formatter.filetypes.json").prettier,
