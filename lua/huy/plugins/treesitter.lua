@@ -13,7 +13,7 @@ return function()
 			end,
 			additional_vim_regex_highlighting = false,
 		},
-		indent = { enable = true },
+		indent = { enable = true, disable = {"ruby"} },
 		matchup = { enabled = true },
 		incremental_selection = {
 			enable = true,

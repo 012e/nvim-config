@@ -21,6 +21,7 @@ local lazy_opts = {
 require("lazy").setup({
 	-- ui {{{
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
+	{ "akinsho/bufferline.nvim", config = {} },
 	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
 	{
 		"kevinhwang91/nvim-hlslens",
@@ -60,6 +61,14 @@ require("lazy").setup({
 	-- }}}
 
 	{
+		"Bekaboo/dropbar.nvim",
+		-- optional, but required for fuzzy finder support
+		dependencies = {
+			"nvim-telescope/telescope-fzf-native.nvim",
+		},
+	},
+	{
+
 		"nvim-telescope/telescope.nvim",
 		dependencies = {
 			"nvim-lua/plenary.nvim",

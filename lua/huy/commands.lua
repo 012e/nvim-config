@@ -7,6 +7,7 @@ cmd("Source", huyproject.source, { nargs = "?" })
 local runner = require("huy-utils/runner")
 cmd("Cmd", runner.update_autorun_cmd, { nargs = "?" })
 cmd("Scmd", runner.update_autorun_cmd_silent, { nargs = "?" })
+cmd("Cp", "w !xclip -selection clipoard; echo 'copied whole file to clipboard'", { nargs = "?" })
 
 -- find commands {{{
 cmd("FindCommand", function()

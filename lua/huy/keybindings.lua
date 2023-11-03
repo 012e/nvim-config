@@ -77,10 +77,9 @@ n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
 nl("cf", cmd("Format"))
 
--- save file
 i("<C-Return>", insert_cmd("o"))
 i("<C-S-Return>", insert_cmd("O"))
-any("<C-s>", cmd("w"))
+any("<C-s>", "<ESC>" .. cmd("w"))
 
 -- move line up/down
 v("J", ":m '>+1<CR>gv=gv")
@@ -106,7 +105,7 @@ i( -- on new line {}
 }]] .. insert_cmd("O")
 )
 i("<M-;>", "<C-o>A;<ESC>")
-n("<M-;>", "A;<ESC>");
+n("<M-;>", "A;<ESC>")
 i("<M-,>", "<C-o>A,<ESC>")
 n("<M-,>", "A,<ESC>")
 
@@ -167,15 +166,17 @@ nl("/", telescope_builtin.current_buffer_fuzzy_find)
 nl("ce", telescope_builtin.diagnostics)
 nl("cs", telescope_builtin.lsp_document_symbols)
 nl("fb", telescope_builtin.buffers)
-nl("ff", function() 
-	if require("huy-utils.git").in_git_repo() then
-		telescope_builtin.git_files(telescope_default_theme)
-	else
+nl("ff", function()
+	-- if require("huy-utils.git").in_git_repo() then
+		-- telescope_builtin.git_files(telescope_default_theme)
+	-- else
 		telescope_builtin.find_files(telescope_default_theme)
-	end
+	-- end
 end)
 nl("fF", "<cmd>Telescope find_files previewer=false hidden=true<cr>")
-nl("fg", function() telescope_builtin.git_files(telescope_default_theme) end)
+nl("fg", function()
+	telescope_builtin.git_files(telescope_default_theme)
+end)
 nl("fk", telescope_builtin.keymaps)
 nl("fr", telescope_builtin.live_grep)
 nl("p", telescope_builtin.registers)
