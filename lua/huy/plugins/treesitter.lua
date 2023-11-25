@@ -1,4 +1,14 @@
 return function()
+  -- When use ctrl + enter inside neovim command history mode, node_incremental 
+  -- get triggered, so we must disable that keybinding inside command history mode
+  vim.api.nvim_create_augroup("_cmd_win", { clear = true })
+  vim.api.nvim_create_autocmd("CmdWinEnter", {
+    callback = function()
+      vim.keymap.del("n", "<CR>", { buffer = true })
+    end,
+    group = "_cmd_win",
+  })
+
 	require("nvim-treesitter.configs").setup({
 		sync_install = false,
 		auto_install = false,

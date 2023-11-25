@@ -1,5 +1,6 @@
 M = {}
 
+-- checks if a file exists
 function M.exists(name)
 	local f = io.open(name, "r")
 	if f ~= nil then

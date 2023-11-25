@@ -9,6 +9,7 @@ return function()
 		"tsserver",
 		"pyright",
 		"rust_analyzer",
+		"elixirls",
 	}
 
 	local lsp = require("lsp-zero")
@@ -33,11 +34,12 @@ return function()
 		map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
 		map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
 		map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
-		map("n", "<leader>ca", "<cmd>lua vim.lsp.buf.code_action()<cr>")
+		map("n", "<M-CR>", "<cmd>lua vim.lsp.buf.code_action()<cr>")
 		map("n", "<C-k>", "<C-u>zz")
 
-		map("n", "[e", vim.diagnostic.goto_prev)
-		map("n", "]e", vim.diagnostic.goto_next)
+		map("n", "<F14>", vim.diagnostic.goto_prev)
+		map("n", "<F2>", vim.diagnostic.goto_next)
+    map("n", "<F54>", vim.lsp.buf.rename)
 	end)
 	-- }}}
 
@@ -83,6 +85,7 @@ return function()
 			{ name = "nvim_lsp" },
 			{ name = "buffer" },
 			{ name = "luasnip" },
+			{ name = "codeium" },
 		},
 	})
 	cmp_config["mapping"]["<CR>"] = nil
@@ -92,6 +95,6 @@ return function()
 
 	vim.diagnostic.config({
 		virtual_text = true,
-		signs = false,
+		-- signs = false,
 	})
 end

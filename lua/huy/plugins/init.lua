@@ -20,9 +20,10 @@ local lazy_opts = {
 -- Setup plugins
 require("lazy").setup({
 	-- ui {{{
+	{ "j-hui/fidget.nvim", config = {} },
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
 	{ "akinsho/bufferline.nvim", config = {} },
-	{ "folke/trouble.nvim", lazy = "VeryLazy" }, -- better looking lsp popups
+	{ "folke/trouble.nvim" }, -- better looking lsp popups
 	{
 		"kevinhwang91/nvim-hlslens",
 		event = "VeryLazy",
@@ -59,13 +60,29 @@ require("lazy").setup({
 		config = { silent = true, tmux_integration = false },
 	},
 	-- }}}
-
+	{ "012e/nvimrc", config = {}, },
+	{ "stevearc/dressing.nvim", config = {} },
 	{
 		"Bekaboo/dropbar.nvim",
-		-- optional, but required for fuzzy finder support
 		dependencies = {
 			"nvim-telescope/telescope-fzf-native.nvim",
 		},
+	},
+	{
+		"Exafunction/codeium.vim",
+		event = "BufEnter",
+	},
+	{
+		"ray-x/go.nvim",
+		dependencies = { -- optional packages
+			"ray-x/guihua.lua",
+			"neovim/nvim-lspconfig",
+			"nvim-treesitter/nvim-treesitter",
+		},
+		config = {},
+		event = { "CmdlineEnter" },
+		ft = { "go", "gomod" },
+		build = ':lua require("go.install").update_all_sync()', -- if you need to install/update all binaries
 	},
 	{
 
@@ -81,6 +98,7 @@ require("lazy").setup({
 
 	-- core feats {{{
 	{ "mhartington/formatter.nvim", config = myconf("formatter") },
+  {"stevearc/conform.nvim", config = myconf("conform")},
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
@@ -107,6 +125,7 @@ require("lazy").setup({
 	-- }}}
 
 	-- lsp {{{
+	{ "scalameta/nvim-metals", dependencies = { "nvim-lua/plenary.nvim" }, config = myconf("nvim-metals") },
 	{
 		"williamboman/mason-lspconfig.nvim",
 		dependencies = "williamboman/mason.nvim",

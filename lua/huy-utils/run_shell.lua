@@ -10,6 +10,7 @@ function M.run(cmd, arguments, cwd)
 	}):start()
 end
 
+-- simply run command in the background
 function M.just_run(cmd, arguments)
 	M.run(cmd, arguments, vim.fn.getcwd())
 end
