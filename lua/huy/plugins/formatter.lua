@@ -17,26 +17,25 @@ end
 local function ruby()
 	return { exe = "rufo", args = {"--simple-exit"}, stdin = true }
 end
+
 return function()
-	-- Provides the Format, FormatWrite, FormatLock, and FormatWriteLock commands
 	require("formatter").setup({
-		-- Enable or disable logging
 		logging = true,
-		-- Set the log level
 		log_level = vim.log.levels.WARN,
-		-- All formatter configurations are opt-in
 		filetype = {
-			css = { require("formatter.filetypes.html").prettier },
+      -- vim.lsp.buf.format already have formatter for those
+			-- javascript = { require("formatter.filetypes.javascript").clangformat },
+			-- typescript = { require("formatter.filetypes.typescript").clangformat },
+			-- json = { require("formatter.filetypes.json").prettier },
+			-- jsonc = { require("formatter.filetypes.json").prettier },
+			-- lua = { require("formatter.filetypes.lua").stylua },
+			-- css = { require("formatter.filetypes.html").prettier },
+			-- html = { require("formatter.filetypes.html").prettier },
+			-- svelte = { require("formatter.filetypes.svelte").prettier },
+
 			go = { require("formatter.filetypes.go").goimports },
-			html = { require("formatter.filetypes.html").prettier },
-			javascript = { require("formatter.filetypes.javascript").clangformat },
-			json = { require("formatter.filetypes.json").prettier },
-			jsonc = { require("formatter.filetypes.json").prettier },
-			lua = { require("formatter.filetypes.lua").stylua },
 			python = { require("formatter.filetypes.python").black },
 			rust = { require("formatter.filetypes.rust").rustfmt },
-			svelte = { require("formatter.filetypes.svelte").prettier },
-			typescript = { require("formatter.filetypes.typescript").clangformat },
 			yaml = { require("formatter.filetypes.yaml").yamlfmt },
 			scala = { scala },
 			ruby = { ruby },

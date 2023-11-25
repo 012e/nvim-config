@@ -75,7 +75,7 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
-nl("cf", cmd("Format"))
+nl("cf", cmd("FormatAuto"))
 
 i("<C-Return>", insert_cmd("o"))
 i("<C-S-Return>", insert_cmd("O"))
