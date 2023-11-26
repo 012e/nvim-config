@@ -76,6 +76,7 @@ any("<F1>", "")
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
 nl("cf", cmd("FormatAuto"))
+any("<M-C-L>", cmd("FormatAuto"))
 
 i("<C-Return>", insert_cmd("o"))
 i("<C-S-Return>", insert_cmd("O"))

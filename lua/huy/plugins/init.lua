@@ -20,6 +20,7 @@ local lazy_opts = {
 -- Setup plugins
 require("lazy").setup({
 	-- ui {{{
+  { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
 	{ "j-hui/fidget.nvim", config = {} },
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
 	{ "akinsho/bufferline.nvim", config = {} },
@@ -98,7 +99,6 @@ require("lazy").setup({
 
 	-- core feats {{{
 	{ "mhartington/formatter.nvim", config = myconf("formatter") },
-  {"stevearc/conform.nvim", config = myconf("conform")},
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",

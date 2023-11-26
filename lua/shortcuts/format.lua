@@ -22,13 +22,13 @@ function M.auto_format()
     end
   end
   -- else run format write command from formatter.nvim
-  vim.cmd("FormatWrite")
+  vim.cmd("FormatLock")
 end
 
-function M.format_on_save()
-  vim.api.nvim_create_autocmd("BufWritePost", {
-    callback = M.auto_format_write
- })
+function M.format_auto_on_save()
+  vim.api.nvim_create_autocmd("BufWritePre", {
+    callback = M.auto_format
+  })
 end
 
 return M
