@@ -14,5 +14,4 @@ end, { nargs = "?" })
 -- }}}
 
 -- automaticallly format buffer
-cmd("FormatAutoWrite", shortcuts.auto_format_write, { nargs = "?" })
-cmd("FormatAuto", shortcuts.auto_format_write, { nargs = "?" })
+cmd("FormatAuto", shortcuts.auto_format, { nargs = "?" })
