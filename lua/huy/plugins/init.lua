@@ -1,5 +1,3 @@
--- vim:fileencoding=utf-8:foldmethod=marker
-
 local function myconf(plugin)
   return require("huy/plugins/" .. plugin)
 end
@@ -20,6 +18,7 @@ local lazy_opts = {
 -- Setup plugins
 require("lazy").setup({
   -- ui {{{
+  { "HiPhish/rainbow-delimiters.nvim" },
   {
     "roobert/tailwindcss-colorizer-cmp.nvim",
     config = function()
@@ -41,12 +40,22 @@ require("lazy").setup({
   { "lukas-reineke/indent-blankline.nvim", main = "ibl",                                 opts = {} },
   { "j-hui/fidget.nvim",                   config = {} },
   { "lewis6991/gitsigns.nvim",             config = { signcolumn = false, numhl = true } },
-  { "akinsho/bufferline.nvim",             config = {} },
+  {
+    "akinsho/bufferline.nvim",
+    dependencies = { "catppuccin/nvim" },
+    config = myconf("bufferline"),
+  },
   { "folke/trouble.nvim" }, -- better looking lsp popups
   {
     "kevinhwang91/nvim-hlslens",
     event = "VeryLazy",
     config = myconf("nvim-hlslens"),
+  },
+  {
+    "Bekaboo/dropbar.nvim",
+    dependencies = {
+      "nvim-telescope/telescope-fzf-native.nvim",
+    },
   },
   -- }}}
 
@@ -66,6 +75,7 @@ require("lazy").setup({
   -- }}}
 
   -- misc {{{
+  { "kevinhwang91/nvim-ibus-sw",     config = {} },
   { "alaviss/nim.nvim",              ft = "nim" },
   { "andymass/vim-matchup",          lazy = true },
   { "tpope/vim-repeat",              lazy = true },
@@ -79,18 +89,12 @@ require("lazy").setup({
     config = { silent = true, tmux_integration = false },
   },
   -- }}}
+  { "zbirenbaum/copilot.lua", config = { suggestion = { auto_trigger = true } } },
   { "012e/nvimrc",            config = {}, },
-  { "stevearc/dressing.nvim", config = {} },
-  {
-    "Bekaboo/dropbar.nvim",
-    dependencies = {
-      "nvim-telescope/telescope-fzf-native.nvim",
-    },
-  },
-  -- {
-  --   "Exafunction/codeium.vim",
-  --   event = "BufEnter",
-  -- },
+  { "Asheq/close-buffers.vim" },
+  { 'chentoast/marks.nvim',                   config = {} },
+  { "stevearc/dressing.nvim",                 config = {} },
+  { "nvim-treesitter/nvim-treesitter-context" },
   {
     "ray-x/go.nvim",
     dependencies = { -- optional packages
@@ -104,7 +108,7 @@ require("lazy").setup({
     build = ':lua require("go.install").update_all_sync()', -- if you need to install/update all binaries
   },
   {
-
+  
     "nvim-telescope/telescope.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",
@@ -123,11 +127,6 @@ require("lazy").setup({
     config = myconf("treesitter"),
   },
   {
-    "tamago324/lir.nvim",
-    dependencies = { "nvim-lua/plenary.nvim", "nvim-tree/nvim-web-devicons" },
-    config = { devicon = { enable = true } },
-  },
-  {
     "nvim-neo-tree/neo-tree.nvim",
     cmd = { "Neotree" },
     dependencies = {
@@ -137,13 +136,13 @@ require("lazy").setup({
     },
     config = myconf("neo-tree"),
   },
-  { "kylechui/nvim-surround",     event = "BufEnter",                         config = {} },
-  { "numToStr/Comment.nvim",      lazy = "BufEnter",                          config = {} },
-  { "windwp/nvim-autopairs",      event = "InsertEnter",                      config = myconf("autopairs") },
+  { "kylechui/nvim-surround",     event = "BufEnter",          config = {} },
+  { "numToStr/Comment.nvim",      lazy = "BufEnter",           config = {} },
+  { "windwp/nvim-autopairs",      event = "InsertEnter",       config = myconf("autopairs") },
   -- }}}
 
   -- lsp {{{
-  { "scalameta/nvim-metals",      dependencies = { "nvim-lua/plenary.nvim" }, config = myconf("nvim-metals") },
+  { "scalameta/nvim-metals", dependencies = { "nvim-lua/plenary.nvim" }, config = myconf("nvim-metals") },
   {
     "williamboman/mason-lspconfig.nvim",
     dependencies = "williamboman/mason.nvim",
@@ -156,7 +155,7 @@ require("lazy").setup({
       "neovim/nvim-lspconfig",
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
-
+  
       -- Autocompletion
       "hrsh7th/nvim-cmp",
       "hrsh7th/cmp-buffer",
@@ -164,7 +163,7 @@ require("lazy").setup({
       "saadparwaiz1/cmp_luasnip",
       "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-nvim-lua",
-
+  
       "L3MON4D3/LuaSnip",
       "rafamadriz/friendly-snippets",
     },
@@ -173,6 +172,12 @@ require("lazy").setup({
   -- }}}
 
   -- themes {{{
+  {
+    "rebelot/kanagawa.nvim",
+    -- enabled = false,
+    priority = 100,
+    config = myconf("kanagawa"),
+  },
   {
     "ellisonleao/gruvbox.nvim",
     enabled = false,
@@ -189,17 +194,23 @@ require("lazy").setup({
     "folke/tokyonight.nvim",
     enabled = false,
     priority = 100,
-    config = setup_theme("tokyonight-night"),
+    config = setup_theme("tokyonight-storm"),
   },
   {
-    "catppuccin/nvim",
-    name = "catppuccin",
+    -- "catppuccin/nvim",
+    -- name = "catppuccin",
     -- enable = false,
-    priority = 100,
-    config = myconf("catppuccin"),
+    -- priority = 100,
+    -- config = myconf("catppuccin"),
   },
   -- }}}
 }, lazy_opts)
 
 -- Special config initializations
+require("ibl").setup {
+  whitespace = {
+    remove_blankline_trail = false,
+  },
+  scope = { enabled = true, show_start = false, show_end = false },
+}
 myconf("dapconfig")()
