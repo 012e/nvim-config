@@ -1,4 +1,5 @@
 return function()
+  local lsp = require("lsp-zero")
   local my_lsp_servers = {
     "cssls",
     "elixirls",
@@ -8,18 +9,34 @@ return function()
     "lua_ls",
     "pyright",
     "rust_analyzer",
-    "rust_analyzer",
     "tsserver",
     "tailwindcss",
+    "angularls",
   }
-
-  local lsp = require("lsp-zero")
-  lsp.preset("recommended")
-  lsp.nvim_workspace()
-
-  lsp.set_preferences({
-    sign_icons = {},
+  require("mason").setup({})
+  require('mason-lspconfig').setup({
+    ensure_installed = my_lsp_servers,
+    handlers = {
+      lsp.default_setup,
+      lua_ls = function()
+        local lua_opts = lsp.nvim_lua_ls()
+        require('lspconfig').lua_ls.setup(lua_opts)
+      end,
+      rust_analyzer = function()
+        require('lspconfig').rust_analyzer.setup {
+          settings = {
+            ['rust-analyzer'] = {
+              diagnostics = {
+                enable = true,
+              }
+            }
+          }
+        }
+      end
+    }
   })
+
+  lsp.preset("recommended")
 
   -- Remap lsp keys {{{
   lsp.on_attach(function(client, bufnr)
@@ -35,16 +52,16 @@ return function()
     map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
     map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
     map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
-    map("n", "<M-CR>", "<cmd>lua vim.lsp.buf.code_action()<cr>")
+    map({ "n", "v", "i" }, "<M-CR>", vim.lsp.buf.code_action)
+    map("v", "<M-CR>", vim.lsp.buf.code_action)
     map("n", "<C-k>", "<C-u>zz")
 
     map("n", "<F14>", vim.diagnostic.goto_prev)
     map("n", "<F2>", vim.diagnostic.goto_next)
-    map("n", "<F54>", vim.lsp.buf.rename)
+    map("n", "<F18>", vim.lsp.buf.rename)
   end)
   -- }}}
 
-  lsp.ensure_installed(my_lsp_servers)
   lsp.setup()
 
   -- config cmp {{{
@@ -53,8 +70,8 @@ return function()
     mapping = cmp.mapping.preset.insert({
       ["<M-k>"] = cmp.mapping.scroll_docs(-4),
       ["<M-j>"] = cmp.mapping.scroll_docs(4),
-      ["<C-k>"] = cmp.mapping.select_prev_item(),
-      ["<C-j>"] = cmp.mapping(function()
+      ["<C-p>"] = cmp.mapping.select_prev_item(),
+      ["<C-n>"] = cmp.mapping(function()
         if cmp.get_selected_entry() == nil then
           cmp.select_next_item()
           cmp.select_next_item()
@@ -94,6 +111,7 @@ return function()
   }
   cmp_config["mapping"]["<CR>"] = nil
   require("luasnip.loaders.from_vscode").lazy_load()
+  require("luasnip.loaders.from_snipmate").load({ path = { "snippets" } })
   cmp.setup(cmp_config)
   -- }}}
 
