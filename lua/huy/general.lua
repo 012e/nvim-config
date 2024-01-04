@@ -16,8 +16,10 @@ require("styling/default")
 -- UI {
 -- set.guicursor = ""
 vim.o.termguicolors = false
+set.cursorline = true
 set.wrap = false
-set.cmdheight = 1
+set.linebreak = true
+set.cmdheight = 0
 set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
@@ -32,6 +34,7 @@ vim.cmd([[set shm+=I]]) -- no welcome screen
 -- misc {
 set.smartcase = true
 set.ignorecase = true
+set.scrolloff = 10
 set.mouse = "a"
 set.list = false
 vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
@@ -48,3 +51,9 @@ vim.opt.undofile = true
 vim.cmd("autocmd BufEnter * set formatoptions-=cro") -- disable auto comment
 vim.cmd("set fcs=eob:\\ ")
 -- }
+
+vim.filetype.add({
+  extension = {
+    http = "http"
+  }
+})
