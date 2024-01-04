@@ -194,9 +194,4 @@ nl("h", cmd("SmartCursorMoveLeft"))
 any("<F33>", require("huy-utils/runner").run)
 -- }
 
--- insert mode editing {{{
-i("<M-l>", insert_cmd("A"))
-i("<M-h>", insert_cmd("I"))
--- }}}
-
 return M
