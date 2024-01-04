@@ -28,10 +28,10 @@ return function()
 		incremental_selection = {
 			enable = true,
 			keymaps = {
-				init_selection = "<CR>",
-				node_incremental = "<CR>",
-				scope_incremental = "<S-CR>",
-				node_decremental = "<C-CR>",
+				init_selection = "<C-W>",
+				node_incremental = "<C-W>",
+				-- scope_incremental = "<S-C-W>",
+				node_decremental = "<C-S-W>",
 			},
 		},
 		textobjects = {
