@@ -11,13 +11,18 @@ set.spell = false
 set.spelllang = { "en_us" }
 
 -- styling
-require("styling/default")
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.expandtab = true
+vim.g.rust_recommended_style = false
+
 
 -- UI {
 -- set.guicursor = ""
 vim.o.termguicolors = false
-set.cursorline = true
-set.wrap = false
+-- set.cursorline = true
+set.wrap = true
 set.linebreak = true
 set.cmdheight = 0
 set.laststatus = 0
@@ -53,7 +58,7 @@ vim.cmd("set fcs=eob:\\ ")
 -- }
 
 vim.filetype.add({
-  extension = {
-    http = "http"
-  }
+	extension = {
+		http = "http"
+	}
 })

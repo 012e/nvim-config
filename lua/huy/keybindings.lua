@@ -4,66 +4,66 @@ local M = {}
 local def_opts = { noremap = true, silent = true }
 
 local function n(key, action, opt)
-	if opt == nil then
-		vim.keymap.set("n", key, action, def_opts)
-	else
-		vim.keymap.set("n", key, action, opt)
-	end
+  if opt == nil then
+    vim.keymap.set("n", key, action, def_opts)
+  else
+    vim.keymap.set("n", key, action, opt)
+  end
 end
 
 local function i(key, action, opt)
-	if opt == nil then
-		vim.keymap.set("i", key, action, def_opts)
-	else
-		vim.keymap.set("i", key, action, opt)
-	end
+  if opt == nil then
+    vim.keymap.set("i", key, action, def_opts)
+  else
+    vim.keymap.set("i", key, action, opt)
+  end
 end
 
 local function v(key, action, opt)
-	if opt == nil then
-		vim.keymap.set("v", key, action, def_opts)
-	else
-		vim.keymap.set("v", key, action, opt)
-	end
+  if opt == nil then
+    vim.keymap.set("v", key, action, def_opts)
+  else
+    vim.keymap.set("v", key, action, opt)
+  end
 end
 
 local function nv(key, action, opt)
-	n(key, action, opt)
-	v(key, action, opt)
+  n(key, action, opt)
+  v(key, action, opt)
 end
 
 local function any(key, action, opt)
-	n(key, action, opt)
-	i(key, action, opt)
-	v(key, action, opt)
+  n(key, action, opt)
+  i(key, action, opt)
+  v(key, action, opt)
 end
 
 local function nl(key, action, opt)
-	n("<leader>" .. key, action, opt)
+  n("<leader>" .. key, action, opt)
 end
 
 local function il(key, action, opt)
-	i("<leader>" .. key, action, opt)
+  i("<leader>" .. key, action, opt)
 end
 
 local function vl(key, action, opt)
-	v("<leader>" .. key, action, opt)
+  v("<leader>" .. key, action, opt)
 end
 
 local function anyl(key, action, opt)
-	any("<leader>" .. key, action, opt)
+  any("<leader>" .. key, action, opt)
 end
 
 local function cmd(command)
-	return "<cmd>" .. command .. "<cr>"
+  return "<cmd>" .. command .. "<cr>"
 end
 --
 local function lua(command)
-	return cmd("lua " .. command)
+  return cmd("lua " .. command)
 end
 
 local function insert_cmd(command)
-	return "<C-o>" .. command
+  return "<C-o>" .. command
 end
 
 -- }}}
@@ -75,8 +75,7 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
-nl("cf", cmd("FormatAuto"))
-any("<M-C-L>", cmd("FormatAuto"))
+any("<M-C-L>", cmd("Format")) -- command from plugins
 
 i("<C-Return>", insert_cmd("o"))
 i("<C-S-Return>", insert_cmd("O"))
@@ -101,8 +100,8 @@ n("N", "Nzzzv")
 
 -- aliases
 i( -- on new line {}
-	"<M-[>",
-	[[{
+  "<M-[>",
+  [[{
 }]] .. insert_cmd("O")
 )
 i("<M-;>", "<C-o>A;<ESC>")
@@ -146,13 +145,9 @@ v("<S-Tab>", "<gv")
 -- }
 
 -- Comment {
-n("<C-_>", function()
-	require("Comment.api").toggle.linewise.current()
-end)
-i("<C-_>", function()
-	require("Comment.api").toggle.linewise.current()
-end)
-v("<C-_>", "<ESC><cmd>lua require('Comment.api').toggle.linewise(vim.fn.visualmode())<CR>")
+-- n("", "gcc")
+-- i("", insert_cmd("gcc"))
+-- v("", "gc")
 -- }
 
 -- Filesys tree {
@@ -168,18 +163,19 @@ nl("ce", telescope_builtin.diagnostics)
 nl("cs", telescope_builtin.lsp_document_symbols)
 nl("fb", telescope_builtin.buffers)
 nl("ff", function()
-	-- if require("huy-utils.git").in_git_repo() then
-		-- telescope_builtin.git_files(telescope_default_theme)
-	-- else
-		telescope_builtin.find_files(telescope_default_theme)
-	-- end
+  -- if require("huy-utils.git").in_git_repo() then
+  -- telescope_builtin.git_files(telescope_default_theme)
+  -- else
+  telescope_builtin.find_files(telescope_default_theme)
+  -- end
 end)
 nl("fF", "<cmd>Telescope find_files previewer=false hidden=true<cr>")
 nl("fg", function()
-	telescope_builtin.git_files(telescope_default_theme)
+  telescope_builtin.git_files(telescope_default_theme)
 end)
 nl("fk", telescope_builtin.keymaps)
 nl("fr", telescope_builtin.live_grep)
+nl("fs", telescope_builtin.lsp_document_symbols)
 nl("p", telescope_builtin.registers)
 -- }
 
@@ -193,5 +189,8 @@ nl("h", cmd("SmartCursorMoveLeft"))
 -- {
 any("<F33>", require("huy-utils/runner").run)
 -- }
+
+vim.keymap.set({ 'x', 'o' }, '', 'gc', { remap = true })
+vim.keymap.set({ 'n', 'x', 'o' }, '', 'gcc', { remap = true })
 
 return M

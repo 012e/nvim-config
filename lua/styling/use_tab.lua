@@ -1,2 +1,1 @@
-require("styling/default")
-vim.opt.expandtab = false
+vim.cmd("setlocal autoindent noexpandtab tabstop=4 shiftwidth=4")

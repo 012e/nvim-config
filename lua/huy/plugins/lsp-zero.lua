@@ -12,6 +12,8 @@ return function()
     "tsserver",
     "tailwindcss",
     "angularls",
+    "zls",
+    "clangd",
   }
   require("mason").setup({})
   require('mason-lspconfig').setup({
@@ -52,6 +54,7 @@ return function()
     map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
     map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
     map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
+    map("n", "gd", vim.lsp.buf.definition)
     map({ "n", "v", "i" }, "<M-CR>", vim.lsp.buf.code_action)
     map("v", "<M-CR>", vim.lsp.buf.code_action)
     map("n", "<C-k>", "<C-u>zz")
@@ -103,11 +106,11 @@ return function()
       { name = "nvim_lsp" },
       { name = "buffer" },
       { name = "luasnip" },
-      { name = "codeium" },
+      { name = "path" }
     },
   })
   cmp_config.formatting = {
-    format = require("tailwindcss-colorizer-cmp").formatter
+    -- format = require("tailwindcss-colorizer-cmp").formatter
   }
   cmp_config["mapping"]["<CR>"] = nil
   require("luasnip.loaders.from_vscode").lazy_load()

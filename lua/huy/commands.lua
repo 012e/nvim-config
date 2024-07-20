@@ -1,5 +1,4 @@
 local cmd = vim.api.nvim_create_user_command
-local shortcuts = require("shortcuts.format")
 
 local runner = require("huy-utils/runner")
 cmd("Cmd", runner.update_autorun_cmd, { nargs = "?" })
@@ -12,6 +11,3 @@ cmd("FindCommand", function()
   require("telescope.builtin").commands()
 end, { nargs = "?" })
 -- }}}
-
--- automaticallly format buffer
-cmd("FormatAuto", shortcuts.auto_format, { nargs = "?" })
