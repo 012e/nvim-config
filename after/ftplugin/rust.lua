@@ -1,3 +1,4 @@
+require("styling.use_tab")
 vim.g.autorun_cmd = "cargo run"
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
