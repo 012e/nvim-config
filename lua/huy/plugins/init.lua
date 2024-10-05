@@ -18,7 +18,8 @@ local lazy_opts = {
 
 -- Setup plugins
 require("lazy").setup({
-  { "012e/nvimrc",                         config = {} },
+  { "012e/nvimrc",            config = {} },
+  { "windwp/nvim-ts-autotag", config = {} },
   {
     "dfendr/clipboard-image.nvim",
     dependencies = {
