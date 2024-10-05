@@ -1,7 +1,9 @@
 return function()
   local lsp = require("lsp-zero")
   local my_lsp_servers = {
+    "tsserver",
     "cssls",
+    "emmet-language-server",
     "elixirls",
     "gopls",
     "gopls",
@@ -9,7 +11,6 @@ return function()
     "lua_ls",
     "pyright",
     "rust_analyzer",
-    "tsserver",
     "tailwindcss",
     "angularls",
     "zls",
@@ -19,7 +20,6 @@ return function()
   require('mason-lspconfig').setup({
     ensure_installed = my_lsp_servers,
     handlers = {
-      lsp.default_setup,
       lua_ls = function()
         local lua_opts = lsp.nvim_lua_ls()
         require('lspconfig').lua_ls.setup(lua_opts)
@@ -34,6 +34,18 @@ return function()
             }
           }
         }
+      end,
+      function(server_name) -- default handler (optional)
+        -- https://github.com/neovim/nvim-lspconfig/pull/3232
+        if server_name == "tsserver" then
+          server_name = "ts_ls"
+        else
+          lsp.default_setup(server_name)
+        end
+        local capabilities = require("cmp_nvim_lsp").default_capabilities()
+        require("lspconfig")[server_name].setup({
+          capabilities = capabilities,
+        })
       end
     }
   })
