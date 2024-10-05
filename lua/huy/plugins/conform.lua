@@ -1,15 +1,15 @@
 return function()
   require("conform").setup({
     formatters_by_ft = {
-      javascript = { { "prettierd", "prettier" } },
-      typescript = { { "prettierd", "prettier" } },
-      html = { { "prettierd", "prettier" } },
-      css = { { "prettierd", "prettier" } },
-      scss = { { "prettierd", "prettier" } },
-      rust = { "rustfmt" },
+      javascript = { "prettierd", "prettier", stop_after_first = true },
+      typescript = { "prettierd", "prettier", stop_after_first = true },
+      html = { "prettierd", "prettier", stop_after_first = true },
+      css = { "prettierd", "prettier", stop_after_first = true },
+      scss = { "prettierd", "prettier", stop_after_first = true },
+      rust = { "rustfmt", stop_after_first = true },
 
-      python = { "black" },
-      go = { { "goimports", "gofmt" } }
+      python = { "black", stop_after_first = true },
+      go = { "goimports", "gofmt", stop_after_first = true }
     },
     format_on_save = {
       quiet = true,
