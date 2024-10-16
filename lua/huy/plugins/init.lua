@@ -51,6 +51,13 @@ require("lazy").setup({
 
   { "ThePrimeagen/harpoon",     lazy = "VeryLazy" },
 
+  {
+    'stevearc/oil.nvim',
+    config = myconf("oil"),
+    cmd = "Oil",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  },
+
   -- misc {{{
   { "alaviss/nim.nvim",         ft = "nim" },
   { "andymass/vim-matchup",     lazy = true },
