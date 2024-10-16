@@ -18,20 +18,24 @@ local function ruby()
 	return { exe = "rufo", args = {"--simple-exit"}, stdin = true }
 end
 
+local function postgres_sql()
+	return { exe = "pg_format", args = {}, stdin = true }
+end
+
 return function()
 	require("formatter").setup({
 		logging = true,
 		log_level = vim.log.levels.WARN,
 		filetype = {
       -- vim.lsp.buf.format already have formatter for those
-			-- javascript = { require("formatter.filetypes.javascript").clangformat },
-			-- typescript = { require("formatter.filetypes.typescript").clangformat },
-			-- json = { require("formatter.filetypes.json").prettier },
-			-- jsonc = { require("formatter.filetypes.json").prettier },
+			javascript = { require("formatter.filetypes.javascript").prettier },
+			typescript = { require("formatter.filetypes.typescript").prettier },
+			json = { require("formatter.filetypes.json").prettier },
+			jsonc = { require("formatter.filetypes.json").prettier },
 			-- lua = { require("formatter.filetypes.lua").stylua },
-			-- css = { require("formatter.filetypes.html").prettier },
-			-- html = { require("formatter.filetypes.html").prettier },
-			-- svelte = { require("formatter.filetypes.svelte").prettier },
+			css = { require("formatter.filetypes.html").prettier },
+			html = { require("formatter.filetypes.html").prettier },
+			svelte = { require("formatter.filetypes.svelte").prettier },
 
 			go = { require("formatter.filetypes.go").goimports },
 			python = { require("formatter.filetypes.python").black },
@@ -41,6 +45,7 @@ return function()
 			ruby = { ruby },
 			htmldjango = { htmldjango },
 			eruby = { eruby },
+      sql = { postgres_sql },
 
 			["*"] = {
 				require("formatter.filetypes.any").remove_trailing_whitespace,
