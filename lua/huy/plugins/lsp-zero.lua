@@ -82,6 +82,19 @@ return function()
   -- config cmp {{{
   local cmp = require("cmp")
   local cmp_config = lsp.defaults.cmp_config({
+    formatting = {
+      format = function(entry, item)
+        local color_item = require("nvim-highlight-colors").format(entry, { kind = item.kind })
+        item = require("lspkind").cmp_format({
+          mode = 'symbol_text',
+        })(entry, item)
+        if color_item.abbr_hl_group then
+          item.kind_hl_group = color_item.abbr_hl_group
+          item.kind = color_item.abbr
+        end
+        return item
+      end
+    },
     mapping = cmp.mapping.preset.insert({
       ["<M-k>"] = cmp.mapping.scroll_docs(-4),
       ["<M-j>"] = cmp.mapping.scroll_docs(4),
@@ -121,9 +134,6 @@ return function()
       { name = "path" }
     },
   })
-  cmp_config.formatting = {
-    -- format = require("tailwindcss-colorizer-cmp").formatter
-  }
   cmp_config["mapping"]["<CR>"] = nil
   require("luasnip.loaders.from_vscode").lazy_load()
   require("luasnip.loaders.from_snipmate").load({ path = { "snippets" } })

@@ -28,31 +28,11 @@ require("lazy").setup({
     config = myconf("clipboard-image")
   },
   { "nvim-lua/plenary.nvim",               lazy = false },
-  -- ui {{{
-  -- { "HiPhish/rainbow-delimiters.nvim" },
-  -- {
-  --   "roobert/tailwindcss-colorizer-cmp.nvim",
-  --   config = function()
-  --     require("tailwindcss-colorizer-cmp").setup({
-  --       color_square_width = 2,
-  --     })
-  --     require("cmp").config.formatting = {
-  --       format = require("tailwindcss-colorizer-cmp").formatter
-  --     }
-  --   end
-  -- },
-  -- {
-  --   "NvChad/nvim-colorizer.lua",
-  --   config = function()
-  --     require("colorizer").setup({
-  --       user_default_options = { tailwind = true } })
-  --   end
-  -- },
-  { "hrsh7th/cmp-path" },
+  { "brenoprata10/nvim-highlight-colors",  config = {} }, -- highlight colors
   { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
     "j-hui/fidget.nvim",
-    opts = {
+    config = {
       notification = { window = { winblend = 0 } }
     }
   },
@@ -62,33 +42,22 @@ require("lazy").setup({
     dependencies = { "catppuccin/nvim" },
     config = myconf("bufferline"),
   },
-  { "folke/trouble.nvim" }, -- better looking lsp popups
+  { "folke/trouble.nvim",      cmd = "Trouble",                              config = {} }, -- better looking lsp popups
   {
     "kevinhwang91/nvim-hlslens",
     event = "VeryLazy",
     config = myconf("nvim-hlslens"),
   },
-  -- {
-  --   "Bekaboo/dropbar.nvim",
-  --   dependencies = {
-  --     "nvim-telescope/telescope-fzf-native.nvim",
-  --   },
-  -- },
-  -- }}}
 
-  -- movement {{{
-  { "ThePrimeagen/harpoon",          lazy = "VeryLazy" },
-  -- }}}
+  { "ThePrimeagen/harpoon",     lazy = "VeryLazy" },
 
   -- misc {{{
-  -- { "kevinhwang91/nvim-ibus-sw",     config = {} },
-  { "alaviss/nim.nvim",              ft = "nim" },
-  { "andymass/vim-matchup",          lazy = true },
-  { "tpope/vim-repeat",              lazy = true },
-  { "junegunn/vim-easy-align",       cmd = "EasyAlign" },
-  { "simrat39/symbols-outline.nvim", config = {} },
-  { "mbbill/undotree",               cmd = "UndotreeToggle" },
-  { "luukvbaal/stabilize.nvim",      lazy = "VeryLazy",     config = {} },
+  { "alaviss/nim.nvim",         ft = "nim" },
+  { "andymass/vim-matchup",     lazy = true },
+  { "tpope/vim-repeat",         lazy = true },
+  { "junegunn/vim-easy-align",  cmd = "EasyAlign" },
+  { "mbbill/undotree",          cmd = "UndotreeToggle" },
+  { "luukvbaal/stabilize.nvim", lazy = "VeryLazy",     config = {} },
   {
     "mrjones2014/smart-splits.nvim",
     cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
@@ -96,7 +65,6 @@ require("lazy").setup({
   },
   -- }}}
   { "zbirenbaum/copilot.lua", config = { suggestion = { auto_trigger = true } } },
-  -- { "012e/nvimrc",            config = {}, },
   { "Asheq/close-buffers.vim" },
   { 'chentoast/marks.nvim',   config = {} },
   { "stevearc/dressing.nvim", config = { select = { enabled = false } } },
@@ -111,6 +79,7 @@ require("lazy").setup({
 
       "nvim-telescope/telescope.nvim",
     },
+    cmd = { "Neogit" },
     config = true
   },
   {
@@ -181,9 +150,11 @@ require("lazy").setup({
       "saadparwaiz1/cmp_luasnip",
       "hrsh7th/cmp-nvim-lsp",
       "hrsh7th/cmp-nvim-lua",
+      "hrsh7th/cmp-path",
 
       "L3MON4D3/LuaSnip",
       "rafamadriz/friendly-snippets",
+      "onsails/lspkind.nvim",
     },
     config = myconf("lsp-zero"),
   },
