@@ -1,13 +1,11 @@
 return function()
   local lsp = require("lsp-zero")
-  local my_lsp_servers = {
+
+  local lsps = {
     "angularls",
-    "black",
-    "clangd",
     "cssls",
     "elixirls",
     "emmet-language-server",
-    "goimports",
     "gopls",
     "html",
     "lua_ls",
@@ -17,9 +15,17 @@ return function()
     "tsserver",
     "zls",
   }
-  require("mason").setup({})
+
+  local lang_utils = {
+    "black",
+    "goimports",
+  }
+
+  require("mason").setup({
+    ensure_installed = lang_utils,
+  })
   require('mason-lspconfig').setup({
-    ensure_installed = my_lsp_servers,
+    ensure_installed = lsps,
     handlers = {
       lua_ls = function()
         local lua_opts = lsp.nvim_lua_ls()
@@ -36,6 +42,7 @@ return function()
           }
         }
       end,
+      -- TODO: remove when upstream fix this
       function(server_name) -- default handler (optional)
         -- https://github.com/neovim/nvim-lspconfig/pull/3232
         if server_name == "tsserver" then
