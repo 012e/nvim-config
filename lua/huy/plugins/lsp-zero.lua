@@ -1,20 +1,21 @@
 return function()
   local lsp = require("lsp-zero")
   local my_lsp_servers = {
-    "tsserver",
+    "angularls",
+    "black",
+    "clangd",
     "cssls",
-    "emmet-language-server",
     "elixirls",
-    "gopls",
+    "emmet-language-server",
+    "goimports",
     "gopls",
     "html",
     "lua_ls",
     "pyright",
     "rust_analyzer",
     "tailwindcss",
-    "angularls",
+    "tsserver",
     "zls",
-    "clangd",
   }
   require("mason").setup({})
   require('mason-lspconfig').setup({
