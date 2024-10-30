@@ -152,6 +152,7 @@ v("<S-Tab>", "<gv")
 
 -- Filesys tree {
 any("<C-;>", "<ESC>" .. cmd("Neotree filesystem reveal position=float toggle"))
+any("<C-S-:>", "<ESC>" .. cmd("Oil --float"))
 -- }
 
 -- Telescope {
