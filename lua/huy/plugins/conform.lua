@@ -1,14 +1,14 @@
 return function()
   require("conform").setup({
     formatters_by_ft = {
-      javascript = { "prettierd", "prettier", stop_after_first = true },
-      typescript = { "prettierd", "prettier", stop_after_first = true },
-      html = { "prettierd", "prettier", stop_after_first = true },
-      css = { "prettierd", "prettier", stop_after_first = true },
-      scss = { "prettierd", "prettier", stop_after_first = true },
+      javascript = { "biome", stop_after_first = true },
+      typescript = { "biome", stop_after_first = true },
+      html = { "prettierd", "rustywind" },
+      css = { "biome", stop_after_first = true },
+      scss = { "biome", stop_after_first = true },
       rust = { "rustfmt", stop_after_first = true },
 
-      python = { "black", stop_after_first = true },
+      python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
       go = { "goimports", "gofmt", stop_after_first = true }
     },
     format_on_save = {

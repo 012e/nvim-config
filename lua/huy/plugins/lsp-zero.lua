@@ -5,7 +5,7 @@ return function()
     "angularls",
     "cssls",
     "elixirls",
-    "emmet-language-server",
+    "emmet_language_server",
     "gopls",
     "html",
     "lua_ls",
