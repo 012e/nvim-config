@@ -89,7 +89,7 @@ v("K", ":m '<-2<CR>gv=gv")
 n("<C-S-L>", cmd("bnext"))
 n("<C-S-H>", cmd("bprevious"))
 any("<C-S-S>", cmd('lua require("harpoon.mark").toggle_file()'))
-any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'))
+any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'));
 any("<C-L>", cmd('lua require("harpoon.ui").nav_next()'))
 any("<F29>", cmd('lua require("harpoon.ui").toggle_quick_menu()')) -- ctrl + f9
 nl("<leader>", cmd('lua require("harpoon.ui").toggle_quick_menu()'))

@@ -132,6 +132,16 @@ require("lazy").setup({
     },
     config = myconf("neo-tree"),
   },
+  {
+    "antosha417/nvim-lsp-file-operations",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-neo-tree/neo-tree.nvim",
+    },
+    config = function()
+      require("lsp-file-operations").setup()
+    end,
+  },
   { "kylechui/nvim-surround", event = "BufEnter",    config = {} },
   { "windwp/nvim-autopairs",  event = "InsertEnter", config = myconf("autopairs") },
   -- }}}

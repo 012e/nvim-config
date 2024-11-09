@@ -9,11 +9,12 @@ return function()
     "gopls",
     "html",
     "lua_ls",
-    "pyright",
     "rust_analyzer",
     "tailwindcss",
     "tsserver",
     "zls",
+    "ruff_lsp",
+    "basedpyright",
   }
 
   local lang_utils = {
@@ -30,6 +31,28 @@ return function()
       lua_ls = function()
         local lua_opts = lsp.nvim_lua_ls()
         require('lspconfig').lua_ls.setup(lua_opts)
+      end,
+      basedpyright = function()
+        require("lspconfig").basedpyright.setup {
+          settings = {
+            basedpyright = {
+              analysis = {
+                typeCheckingMode = "standard", -- off, basic, standard, strict, all
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
+                autoImportCompletions = true,
+                diagnosticsMode = "openFilesOnly", -- workspace, openFilesOnly
+                diagnosticSeverityOverrides = {
+                  reportUnknownMemberType = false,
+                  reportUnknownArgumentType = false,
+                  -- reportUnusedClass = "warning",
+                  -- reportUnusedFunction = "warning",
+                  reportUndefinedVariable = false, -- ruff handles this with F822
+                },
+              },
+            }
+          }
+        }
       end,
       rust_analyzer = function()
         require('lspconfig').rust_analyzer.setup {
