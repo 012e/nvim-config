@@ -65,19 +65,6 @@ return function()
           }
         }
       end,
-      -- TODO: remove when upstream fix this
-      function(server_name) -- default handler (optional)
-        -- https://github.com/neovim/nvim-lspconfig/pull/3232
-        if server_name == "tsserver" then
-          server_name = "ts_ls"
-        else
-          lsp.default_setup(server_name)
-        end
-        local capabilities = require("cmp_nvim_lsp").default_capabilities()
-        require("lspconfig")[server_name].setup({
-          capabilities = capabilities,
-        })
-      end
     }
   })
 
@@ -101,6 +88,8 @@ return function()
     map({ "n", "v", "i" }, "<M-CR>", vim.lsp.buf.code_action)
     map("v", "<M-CR>", vim.lsp.buf.code_action)
     map("n", "<C-k>", "<C-u>zz")
+    map("n", "[e", vim.diagnostic.goto_prev)
+    map("n", "]e", vim.diagnostic.goto_next)
 
     map("n", "<F14>", vim.diagnostic.goto_prev)
     map("n", "<F2>", vim.diagnostic.goto_next)
