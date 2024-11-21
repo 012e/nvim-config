@@ -1,2 +1,2 @@
 require("styling.use_4space")
-vim.cmd [[TSContextDisable]]
+-- vim.cmd [[TSContextDisable]]

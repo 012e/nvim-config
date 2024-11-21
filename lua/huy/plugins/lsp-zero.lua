@@ -13,7 +13,7 @@ return function()
     "tailwindcss",
     "tsserver",
     "zls",
-    "ruff_lsp",
+    "ruff",
     "basedpyright",
   }
 
@@ -65,6 +65,19 @@ return function()
           }
         }
       end,
+      -- TODO: remove when upstream fix this
+      function(server_name) -- default handler (optional)
+        -- https://github.com/neovim/nvim-lspconfig/pull/3232
+        if server_name == "tsserver" then
+          server_name = "ts_ls"
+        else
+          lsp.default_setup(server_name)
+        end
+        local capabilities = require("cmp_nvim_lsp").default_capabilities()
+        require("lspconfig")[server_name].setup({
+          capabilities = capabilities,
+        })
+      end
     }
   })
 
