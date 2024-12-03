@@ -4,66 +4,66 @@ local M = {}
 local def_opts = { noremap = true, silent = true }
 
 local function n(key, action, opt)
-  if opt == nil then
-    vim.keymap.set("n", key, action, def_opts)
-  else
-    vim.keymap.set("n", key, action, opt)
-  end
+	if opt == nil then
+		vim.keymap.set("n", key, action, def_opts)
+	else
+		vim.keymap.set("n", key, action, opt)
+	end
 end
 
 local function i(key, action, opt)
-  if opt == nil then
-    vim.keymap.set("i", key, action, def_opts)
-  else
-    vim.keymap.set("i", key, action, opt)
-  end
+	if opt == nil then
+		vim.keymap.set("i", key, action, def_opts)
+	else
+		vim.keymap.set("i", key, action, opt)
+	end
 end
 
 local function v(key, action, opt)
-  if opt == nil then
-    vim.keymap.set("v", key, action, def_opts)
-  else
-    vim.keymap.set("v", key, action, opt)
-  end
+	if opt == nil then
+		vim.keymap.set("v", key, action, def_opts)
+	else
+		vim.keymap.set("v", key, action, opt)
+	end
 end
 
 local function nv(key, action, opt)
-  n(key, action, opt)
-  v(key, action, opt)
+	n(key, action, opt)
+	v(key, action, opt)
 end
 
 local function any(key, action, opt)
-  n(key, action, opt)
-  i(key, action, opt)
-  v(key, action, opt)
+	n(key, action, opt)
+	i(key, action, opt)
+	v(key, action, opt)
 end
 
 local function nl(key, action, opt)
-  n("<leader>" .. key, action, opt)
+	n("<leader>" .. key, action, opt)
 end
 
 local function il(key, action, opt)
-  i("<leader>" .. key, action, opt)
+	i("<leader>" .. key, action, opt)
 end
 
 local function vl(key, action, opt)
-  v("<leader>" .. key, action, opt)
+	v("<leader>" .. key, action, opt)
 end
 
 local function anyl(key, action, opt)
-  any("<leader>" .. key, action, opt)
+	any("<leader>" .. key, action, opt)
 end
 
 local function cmd(command)
-  return "<cmd>" .. command .. "<cr>"
+	return "<cmd>" .. command .. "<cr>"
 end
 --
 local function lua(command)
-  return cmd("lua " .. command)
+	return cmd("lua " .. command)
 end
 
 local function insert_cmd(command)
-  return "<C-o>" .. command
+	return "<C-o>" .. command
 end
 
 -- }}}
@@ -75,7 +75,9 @@ any("<F1>", "")
 -- miscs {
 n("<ESC>", cmd("noh"))
 n("U", cmd("UndotreeToggle"))
-any("<M-C-L>", cmd("Format")) -- command from plugins
+any("<C-k><C-d>", cmd("Format")) -- command from plugins
+-- }
+-- command from plugins
 
 i("<C-Return>", insert_cmd("o"))
 i("<C-S-Return>", insert_cmd("O"))
@@ -89,7 +91,7 @@ v("K", ":m '<-2<CR>gv=gv")
 n("<C-S-L>", cmd("bnext"))
 n("<C-S-H>", cmd("bprevious"))
 any("<C-S-S>", cmd('lua require("harpoon.mark").toggle_file()'))
-any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'));
+any("<C-H>", cmd('lua require("harpoon.ui").nav_prev()'))
 any("<C-L>", cmd('lua require("harpoon.ui").nav_next()'))
 any("<F29>", cmd('lua require("harpoon.ui").toggle_quick_menu()')) -- ctrl + f9
 nl("<leader>", cmd('lua require("harpoon.ui").toggle_quick_menu()'))
@@ -100,8 +102,8 @@ n("N", "Nzzzv")
 
 -- aliases
 i( -- on new line {}
-  "<M-[>",
-  [[{
+	"<M-[>",
+	[[{
 }]] .. insert_cmd("O")
 )
 i("<M-;>", "<C-o>A;<ESC>")
@@ -112,16 +114,6 @@ n("<M-,>", "A,<ESC>")
 nl("o", "o<ESC>")
 nl("O", "O<ESC>")
 -- }
-
--- movement {
-nv("<C-k>", "<C-u>zz") -- doesn't work, had to override inside lsp-zero config
-nv("<C-j>", "<C-d>zz")
-nv("<M-C-K>", "<C-y>2kzz")
-nv("<M-NL>", "<C-e>2jzz")
-nv("{", "{zz")
-nv("}", "}zz")
-nv("<M-k>", "kkzz")
-nv("<M-j>", "jjzz")
 
 -- insert mode movements {
 i("<C-l>", insert_cmd("l"))
@@ -164,15 +156,15 @@ nl("ce", telescope_builtin.diagnostics)
 nl("cs", telescope_builtin.lsp_document_symbols)
 nl("fb", telescope_builtin.buffers)
 nl("ff", function()
-  -- if require("huy-utils.git").in_git_repo() then
-  -- telescope_builtin.git_files(telescope_default_theme)
-  -- else
-  telescope_builtin.find_files(telescope_default_theme)
-  -- end
+	-- if require("huy-utils.git").in_git_repo() then
+	-- telescope_builtin.git_files(telescope_default_theme)
+	-- else
+	telescope_builtin.find_files(telescope_default_theme)
+	-- end
 end)
 nl("fF", "<cmd>Telescope find_files previewer=false hidden=true<cr>")
 nl("fg", function()
-  telescope_builtin.git_files(telescope_default_theme)
+	telescope_builtin.git_files(telescope_default_theme)
 end)
 nl("fk", telescope_builtin.keymaps)
 nl("fr", telescope_builtin.live_grep)
@@ -191,7 +183,12 @@ nl("h", cmd("SmartCursorMoveLeft"))
 any("<F33>", require("huy-utils/runner").run)
 -- }
 
-vim.keymap.set({ 'x', 'o' }, '', 'gc', { remap = true })
-vim.keymap.set({ 'n', 'x', 'o' }, '', 'gcc', { remap = true })
+-- {
+any("<C-y>", "<C-r>")
+
+-- }
+
+vim.keymap.set({ "x", "o" }, "", "gc", { remap = true })
+vim.keymap.set({ "n", "x", "o" }, "", "gcc", { remap = true })
 
 return M
