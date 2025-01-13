@@ -18,7 +18,7 @@ local lazy_opts = {
 -- Setup plugins
 require("lazy").setup({
 	{ "012e/nvimrc", config = {} },
-	{ "akinsho/git-conflict.nvim", version = "*", config = true },
+	{ "akinsho/git-conflict.nvim", version = "*", config = { default_mappings = false } },
 	{ "windwp/nvim-ts-autotag", config = {} },
 	{
 		"ThePrimeagen/refactoring.nvim",
