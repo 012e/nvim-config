@@ -30,6 +30,7 @@ return function()
 				style = "nvchad",
 			},
 			cmp = true,
+      blink_cmp = true,
 			native_lsp = {
 				enabled = true,
 			},

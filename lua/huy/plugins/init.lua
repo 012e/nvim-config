@@ -20,6 +20,7 @@ require("lazy").setup({
 	{ "012e/nvimrc", config = {} },
 	{ "akinsho/git-conflict.nvim", version = "*", config = { default_mappings = false } },
 	{ "windwp/nvim-ts-autotag", config = {} },
+	{ "Shatur/neovim-session-manager", config = myconf("session-manager") },
 	{
 		"ThePrimeagen/refactoring.nvim",
 		dependencies = {
@@ -124,9 +125,7 @@ require("lazy").setup({
 	-- }}}
 
 	-- core feats {{{
-	-- { "elentok/format-on-save.nvim", config = myconf("format-on-save") },
 	{ "stevearc/conform.nvim", config = myconf("conform") },
-	-- { "mhartington/formatter.nvim", config = myconf("formatter") },
 	{
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
@@ -156,36 +155,23 @@ require("lazy").setup({
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },
 	-- }}}
 
-	-- lsp {{{
 	{
-		"williamboman/mason-lspconfig.nvim",
-		dependencies = "williamboman/mason.nvim",
-		config = myconf("mason-lspconfig"),
-	},
-	{ -- lsp setup
-		"VonHeikemen/lsp-zero.nvim",
+		"neovim/nvim-lspconfig",
+		config = myconf("lsp"),
 		dependencies = {
-			-- LSP Support
-			"neovim/nvim-lspconfig",
-			"williamboman/mason.nvim",
 			"williamboman/mason-lspconfig.nvim",
+			"neovim/nvim-lspconfig",
 
-			-- Autocompletion
-			"hrsh7th/nvim-cmp",
-			"hrsh7th/cmp-buffer",
-			"hrsh7th/cmp-path",
-			"saadparwaiz1/cmp_luasnip",
-			"hrsh7th/cmp-nvim-lsp",
-			"hrsh7th/cmp-nvim-lua",
-			"hrsh7th/cmp-path",
-
-			"L3MON4D3/LuaSnip",
 			"rafamadriz/friendly-snippets",
 			"onsails/lspkind.nvim",
+			"williamboman/mason.nvim",
+			{
+				"saghen/blink.cmp",
+				version = "0.10.0",
+			},
 		},
-		config = myconf("lsp-zero"),
+		opts_extend = { "sources.default" },
 	},
-	-- }}}
 
 	-- themes {{{
 	{

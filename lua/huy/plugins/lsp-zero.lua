@@ -1,13 +1,5 @@
 return function()
 	local lsp = require("lsp-zero")
-	local function organize_imports()
-		local params = {
-			command = "_typescript.organizeImports",
-			arguments = { vim.api.nvim_buf_get_name(0) },
-			title = "",
-		}
-		vim.lsp.buf.execute_command(params)
-	end
 
 	local lsps = {
 		"angularls",
@@ -101,14 +93,6 @@ return function()
 			vim.keymap.set(mode, lhs, rhs, opts)
 		end
 
-		map({ "n", "i" }, "<C-f>", vim.diagnostic.open_float)
-		map({ "n", "i" }, "<C-'>", vim.lsp.buf.signature_help)
-		map("n", "<leader>cq", "<cmd>TroubleToggle quickfix<cr>")
-		map("n", "<leader>cr", "<cmd>TroubleToggle lsp_references<cr>")
-		map("n", "<leader>ci", "<cmd>TroubleToggle lsp_implementations<cr>")
-		map("n", "<leader>cw", "<cmd>TroubleToggle workspace_diagnostics<cr>")
-		map("n", "<leader>cd", "<cmd>TroubleToggle document_diagnostics<cr>")
-		map("n", "gd", vim.lsp.buf.definition)
 		map("n", "<C-j>", "<C-d>")
 		map("n", "<C-k>", "<C-u>")
 

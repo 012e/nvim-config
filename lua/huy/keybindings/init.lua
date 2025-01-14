@@ -1,0 +1,5 @@
+require("huy.keybindings.general")
+require("huy.keybindings.lsp")
+require("huy.keybindings.clipboard")
+require("huy.keybindings.telescope")
+require("huy.keybindings.buffer")
