@@ -1,6 +1,23 @@
+local function merge(t1, t2)
+	local result = {}
+
+	-- Copy all key-value pairs from the first table
+	for k, v in pairs(t1) do
+		result[k] = v
+	end
+
+	-- Copy all key-value pairs from the second table
+	-- This will overwrite any keys from t1 if they also exist in t2
+	for k, v in pairs(t2) do
+		result[k] = v
+	end
+
+	return result
+end
+
 return function()
 	local lspconfig = require("lspconfig")
-	local lsps = {
+	local ensure_installed_lsps = {
 		"angularls",
 		"cssls",
 		"elixirls",
@@ -17,7 +34,13 @@ return function()
 		"basedpyright",
 		"biome",
 		"prismals",
+		"mdx_analyzer",
+		"astro",
 	}
+
+	local lsp_names = merge(ensure_installed_lsps, {
+		"mdx_analyzer",
+	})
 
 	local lang_utils = {
 		"black",
@@ -29,41 +52,54 @@ return function()
 	})
 
 	require("mason-lspconfig").setup({
-		ensure_installed = lsps,
+		ensure_installed = ensure_installed_lsps,
 	})
 
-	for i, lsp in ipairs(lsps) do
+	for i, lsp in ipairs(lsp_names) do
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 		local config = {
 			capabilities = capabilities,
 		}
+		if lsp == "emmet_language_server" then
+      -- what the fuck
+			local filetypes = lspconfig.emmet_language_server.config_def.default_config.filetypes or {}
+			table.insert(filetypes, "astro")
+			config["filetypes"] = filetypes
+		end
 		lspconfig[lsp].setup(config)
 	end
 
-	require("blink.cmp").setup({
-		keymap = { preset = "super-tab" },
+	require("luasnip.loaders.from_vscode").lazy_load()
 
+	require("blink.cmp").setup({
 		appearance = {
-			-- Sets the fallback highlight groups to nvim-cmp's highlight groups
-			-- Useful for when your theme doesn't support blink.cmp
-			-- Will be removed in a future release
-			use_nvim_cmp_as_default = true,
-			-- Set to 'mono' for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
+			-- 'mono' (default) for 'Nerd Font Mono' or 'normal' for 'Nerd Font'
 			-- Adjusts spacing to ensure icons are aligned
 			nerd_font_variant = "mono",
 		},
-		signature = { enabled = true },
-
-		-- Default list of enabled providers defined so that you can extend it
-		-- elsewhere in your config, without redefining it, due to `opts_extend`
+		fuzzy = {
+			sorts = {
+				"exact",
+				-- defaults
+				"score",
+				"sort_text",
+			},
+		},
+		snippets = { preset = "luasnip" },
 		sources = {
 			default = { "lsp", "path", "snippets", "buffer" },
 		},
-		completion = {
-			menu = {
-				auto_show = function(ctx)
-					return ctx.mode ~= "cmdline"
+		keymap = {
+			["<Tab>"] = {
+				function(cmp)
+					if cmp.snippet_active() then
+						return cmp.accept()
+					else
+						return cmp.select_and_accept()
+					end
 				end,
+				"snippet_forward",
+				"fallback",
 			},
 		},
 	})

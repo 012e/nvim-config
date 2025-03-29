@@ -17,10 +17,32 @@ local lazy_opts = {
 
 -- Setup plugins
 require("lazy").setup({
+	{
+		"davidmh/mdx.nvim",
+		config = true,
+		dependencies = { "nvim-treesitter/nvim-treesitter" },
+	},
 	{ "012e/nvimrc", config = {} },
 	{ "akinsho/git-conflict.nvim", version = "*", config = { default_mappings = false } },
 	{ "windwp/nvim-ts-autotag", config = {} },
 	{ "Shatur/neovim-session-manager", config = myconf("session-manager") },
+	{ "HiPhish/rainbow-delimiters.nvim" },
+	-- {
+	-- 	"nvim-flutter/flutter-tools.nvim",
+	-- 	lazy = false,
+	-- 	dependencies = {
+	-- 		"nvim-lua/plenary.nvim",
+	-- 		"stevearc/dressing.nvim", -- optional for vim.ui.select
+	-- 	},
+	-- 	config = {
+	-- 		devlog = {
+	-- 			enabled = false,
+	-- 		},
+	--
+	-- 		flutter_path = "/home/huy/fvm/default/bin/flutter",
+	-- 		fvm = true,
+	-- 	},
+	-- },
 	{
 		"ThePrimeagen/refactoring.nvim",
 		dependencies = {
@@ -30,6 +52,12 @@ require("lazy").setup({
 		},
 		lazy = false,
 		config = myconf("refactoring"),
+	},
+	{
+		"pmizio/typescript-tools.nvim",
+		dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
+		ft = "typescript",
+		config = {},
 	},
 	{
 		"dfendr/clipboard-image.nvim",
@@ -156,18 +184,18 @@ require("lazy").setup({
 	-- }}}
 
 	{
-		"neovim/nvim-lspconfig",
+		"saghen/blink.cmp",
+		build = "cargo +nightly build --release",
 		config = myconf("lsp"),
+
 		dependencies = {
 			"williamboman/mason-lspconfig.nvim",
-			"neovim/nvim-lspconfig",
-
-			"rafamadriz/friendly-snippets",
 			"onsails/lspkind.nvim",
 			"williamboman/mason.nvim",
 			{
-				"saghen/blink.cmp",
-				version = "0.10.0",
+				"L3MON4D3/LuaSnip",
+				version = "v2.*",
+				dependencies = { "rafamadriz/friendly-snippets" },
 			},
 		},
 		opts_extend = { "sources.default" },
