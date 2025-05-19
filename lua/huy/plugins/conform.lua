@@ -8,7 +8,9 @@ return function()
 			lua = { "stylua", stop_after_first = true },
 			typescriptreact = { "prettierd", "rustywind" },
 			javascriptreact = { "prettierd", "rustywind" },
-      svelte = { "prettierd", "rustywind" },
+			svelte = { "prettierd", "rustywind" },
+			jsonc = { "prettierd" },
+			json = { "jq" },
 
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
 			go = { "goimports", "gofmt", stop_after_first = true },

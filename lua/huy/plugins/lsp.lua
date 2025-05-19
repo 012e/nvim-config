@@ -18,7 +18,7 @@ end
 return function()
 	local lspconfig = require("lspconfig")
 	local ensure_installed_lsps = {
-		"angularls",
+		-- "angularls",
 		"cssls",
 		"elixirls",
 		"emmet_language_server",
@@ -27,7 +27,7 @@ return function()
 		"lua_ls",
 		"rust_analyzer",
 		"tailwindcss",
-		"ts_ls",
+		-- "ts_ls",
 		"zls",
 		"ruff",
 		"svelte",
@@ -47,21 +47,13 @@ return function()
 		"goimports",
 	}
 
-	require("mason").setup({
-		ensure_installed = lang_utils,
-	})
-
-	require("mason-lspconfig").setup({
-		ensure_installed = ensure_installed_lsps,
-	})
-
 	for i, lsp in ipairs(lsp_names) do
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 		local config = {
 			capabilities = capabilities,
 		}
 		if lsp == "emmet_language_server" then
-      -- what the fuck
+			-- what the fuck
 			local filetypes = lspconfig.emmet_language_server.config_def.default_config.filetypes or {}
 			table.insert(filetypes, "astro")
 			config["filetypes"] = filetypes
@@ -102,5 +94,14 @@ return function()
 				"fallback",
 			},
 		},
+	})
+
+	require("mason").setup({
+		ensure_installed = lang_utils,
+	})
+
+	require("mason-lspconfig").setup({
+		ensure_installed = ensure_installed_lsps,
+		automatic_enable = false,
 	})
 end

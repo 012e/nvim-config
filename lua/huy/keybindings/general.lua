@@ -41,6 +41,8 @@ u.v("<S-Tab>", "<gv")
 u.any("<C-;>", "<ESC>" .. u.cmd("Neotree filesystem reveal position=float toggle"))
 u.any("<C-S-:>", "<ESC>" .. u.cmd("Oil --float"))
 
+u.any("<C-Tab>", "<C-^>")
+
 -- commenting
 vim.keymap.set({ "x", "o" }, "", "gc", { remap = true })
 vim.keymap.set({ "n", "x", "o" }, "", "gcc", { remap = true })
