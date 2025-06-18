@@ -27,7 +27,7 @@ return function()
 		"lua_ls",
 		"rust_analyzer",
 		"tailwindcss",
-		-- "ts_ls",
+		"vtsls",
 		"zls",
 		"ruff",
 		"svelte",
@@ -60,6 +60,23 @@ return function()
 		end
 		lspconfig[lsp].setup(config)
 	end
+	lspconfig.basedpyright.setup({
+		settings = {
+			basedpyright = {
+				analysis = {
+					-- ignore = { "*" },
+					typeCheckingMode = "standard",
+					diagnosticMode = "openFilesOnly",
+					useLibraryCodeForTypes = true,
+				},
+			},
+			python = {
+				analysis = {
+					ignore = { "*" },
+				},
+			},
+		},
+	})
 
 	require("luasnip.loaders.from_vscode").lazy_load()
 

@@ -53,12 +53,7 @@ require("lazy").setup({
 		lazy = false,
 		config = myconf("refactoring"),
 	},
-	{
-		"pmizio/typescript-tools.nvim",
-		dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
-		ft = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
-		config = {},
-	},
+	{ "yioneko/nvim-vtsls" },
 	{
 		"dfendr/clipboard-image.nvim",
 		dependencies = {
@@ -185,8 +180,8 @@ require("lazy").setup({
 
 	{
 		"saghen/blink.cmp",
-		build = "cargo +nightly build --release",
 		config = myconf("lsp"),
+		version = "1.*",
 
 		dependencies = {
 			"williamboman/mason-lspconfig.nvim",
