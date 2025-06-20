@@ -1,5 +1,14 @@
 local u = require("huy.keybindings.utils")
 
+local function get_current_buffer_content()
+	local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+	return table.concat(lines, "\n")
+end
+
+local function get_current_buffer_relative_path()
+  return vim.fn.fnamemodify(vim.fn.expand('%:h'), ':p:~:.')
+end
+
 -- random keybindings
 u.n("gp", "`[v`]")
 u.n("<C-c>", '"+yy<CMD>echo "copied line"<cr>')
@@ -16,6 +25,14 @@ u.any("<C-k><C-d>", u.cmd("Format"))
 u.i("<C-Return>", u.insert_cmd("o"))
 u.i("<C-S-Return>", u.insert_cmd("O"))
 u.any("<C-s>", "<ESC>" .. u.cmd("w"))
+u.nl("<C-c>", function()
+	local content = get_current_buffer_content()
+	local buffer_name = get_current_buffer_relative_path()
+	local comment_string = string.format(vim.api.nvim_get_option_value("commentstring", {}) .. "\n\n", buffer_name)
+	content = comment_string .. content
+	vim.fn.setreg("+", content)
+  print("Copied current buffer content with comment header to clipboard")
+end)
 
 -- undo
 u.any("<C-y>", "<C-r>")
