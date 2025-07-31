@@ -14,12 +14,13 @@ return function()
 
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
 			go = { "goimports", "gofmt", stop_after_first = true },
+			sql = { "sqlfmt", stop_after_first = true },
 		},
-		-- format_on_save = {
-		-- 	quiet = true,
-		-- 	timeout_ms = 500,
-		-- 	lsp_fallback = true,
-		-- },
+		format_on_save = {
+			quiet = true,
+			timeout_ms = 500,
+			lsp_fallback = true,
+		},
 	})
 	require("conform").formatters.biome = {
 		args = { "format", "--stdin-file-path", "$FILENAME", "--use-editorconfig", "true" },
