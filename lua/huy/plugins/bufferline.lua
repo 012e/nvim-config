@@ -1,11 +1,16 @@
 return function()
-  require("bufferline").setup {
-    highlights = require("catppuccin.groups.integrations.bufferline").get(),
-    options = {
-      diagnostics_indicator = function(count, level, diagnostics_dict, context)
-        local icon = level:match("error") and " " or " "
-        return " " .. icon .. count
-      end
-    }
-  }
+	local bufferline = require("bufferline")
+	bufferline.setup({
+		highlights = require("catppuccin.groups.integrations.bufferline").get_theme({
+			styles = { "italic", "bold" },
+			custom = {
+				all = {
+					fill = { bg = "#000000" },
+				},
+				latte = {
+					background = { fg = "#000000" },
+				},
+			},
+		}),
+	})
 end
