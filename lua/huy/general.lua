@@ -17,14 +17,13 @@ vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 vim.g.rust_recommended_style = false
 
-
 -- UI {
 -- set.guicursor = ""
 vim.o.termguicolors = false
 -- set.cursorline = true
 set.wrap = true
 set.linebreak = true
-set.cmdheight = 1
+set.cmdheight = 0
 set.laststatus = 0
 set.title = true
 set.titlestring = "%t%m%r [%l/%L]"
@@ -59,6 +58,6 @@ vim.cmd("set fcs=eob:\\ ")
 
 vim.filetype.add({
 	extension = {
-		http = "http"
-	}
+		http = "http",
+	},
 })

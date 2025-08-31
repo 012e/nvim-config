@@ -6,7 +6,7 @@ local function get_current_buffer_content()
 end
 
 local function get_current_buffer_relative_path()
-  return vim.fn.fnamemodify(vim.fn.expand('%:h'), ':p:~:.')
+	return vim.fn.fnamemodify(vim.fn.expand("%:h"), ":p:~:.")
 end
 
 -- random keybindings
@@ -31,7 +31,7 @@ u.nl("<C-c>", function()
 	local comment_string = string.format(vim.api.nvim_get_option_value("commentstring", {}) .. "\n\n", buffer_name)
 	content = comment_string .. content
 	vim.fn.setreg("+", content)
-  print("Copied current buffer content with comment header to clipboard")
+	print("Copied current buffer content with comment header to clipboard")
 end)
 
 -- undo

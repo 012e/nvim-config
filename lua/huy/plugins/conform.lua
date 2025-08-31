@@ -1,8 +1,8 @@
 return function()
 	require("conform").setup({
 		formatters_by_ft = {
-			javascript = { "prettierd", stop_after_first = true },
-			typescript = { "prettierd", stop_after_first = true },
+			javascript = { "prettierd" },
+			typescript = { "prettierd" },
 			html = { "prettierd", "rustywind" },
 			rust = { "rustfmt", stop_after_first = true },
 			lua = { "stylua", stop_after_first = true },
@@ -11,12 +11,17 @@ return function()
 			svelte = { "prettierd", "rustywind" },
 			jsonc = { "prettierd" },
 			json = { "jq" },
+			typespec = { "typespec" },
+			just = { "just" },
+			yaml = { "yq" },
+			toml = { "taplo" },
+			css = { "prettierd" },
 
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
 			go = { "goimports", "gofmt", stop_after_first = true },
 			sql = { "sqlfmt", stop_after_first = true },
 		},
-		format_on_save = {
+		format_after_save = {
 			quiet = true,
 			timeout_ms = 500,
 			lsp_fallback = true,

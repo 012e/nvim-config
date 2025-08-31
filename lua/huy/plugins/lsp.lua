@@ -19,6 +19,7 @@ return function()
 	local lspconfig = require("lspconfig")
 	local ensure_installed_lsps = {
 		-- "angularls",
+		"tsp_server",
 		"cssls",
 		"elixirls",
 		"emmet_language_server",
@@ -36,6 +37,7 @@ return function()
 		"prismals",
 		"mdx_analyzer",
 		"astro",
+		"denols",
 	}
 
 	local lsp_names = merge(ensure_installed_lsps, {
@@ -47,7 +49,7 @@ return function()
 		"goimports",
 	}
 
-	for i, lsp in ipairs(lsp_names) do
+	for _, lsp in ipairs(lsp_names) do
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 		local config = {
 			capabilities = capabilities,
@@ -60,6 +62,7 @@ return function()
 		end
 		lspconfig[lsp].setup(config)
 	end
+
 	lspconfig.basedpyright.setup({
 		settings = {
 			basedpyright = {
@@ -76,6 +79,14 @@ return function()
 				},
 			},
 		},
+	})
+
+	lspconfig.vtsls.setup({
+		root_dir = lspconfig.util.root_pattern("package.json"),
+		single_file_support = false,
+	})
+	lspconfig.denols.setup({
+		root_dir = lspconfig.util.root_pattern("deno.json", "deno.jsonc"),
 	})
 
 	require("luasnip.loaders.from_vscode").lazy_load()
