@@ -31,6 +31,7 @@ u.n("]e", goto_error_then_hint)
 
 u.any("<C-f>", vim.diagnostic.open_float)
 u.any("<S-Nul>", vim.lsp.buf.signature_help)
+u.n("gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
 
 u.nl("cq", "<cmd>TroubleToggle quickfix<cr>")
 u.nl("cr", "<cmd>TroubleToggle lsp_references<cr>")

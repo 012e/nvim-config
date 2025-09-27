@@ -71,6 +71,7 @@ require("lazy").setup({
 		},
 	},
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
+	{ "sindrets/diffview.nvim" },
 	{
 		"akinsho/bufferline.nvim",
 		dependencies = { "catppuccin/nvim" },
@@ -105,7 +106,19 @@ require("lazy").setup({
 		config = { silent = true, tmux_integration = false },
 	},
 	-- }}}
-	{ "zbirenbaum/copilot.lua", config = { suggestion = { auto_trigger = true } } },
+	{
+		"zbirenbaum/copilot.lua",
+		cmd = "Copilot",
+		event = "InsertEnter",
+		opts = {
+			suggestion = { enabled = false },
+			panel = { enabled = false },
+			filetypes = {
+				markdown = true,
+				help = true,
+			},
+		},
+	},
 	{ "Asheq/close-buffers.vim" },
 	{ "chentoast/marks.nvim", config = {} },
 	{ "stevearc/dressing.nvim", config = { select = { enabled = false } } },
@@ -272,10 +285,10 @@ require("lazy").setup({
 		"saghen/blink.cmp",
 		config = myconf("lsp"),
 		version = "1.*",
-
 		dependencies = {
 			"williamboman/mason-lspconfig.nvim",
 			"onsails/lspkind.nvim",
+			"fang2hou/blink-copilot",
 			"williamboman/mason.nvim",
 			{
 				"L3MON4D3/LuaSnip",
