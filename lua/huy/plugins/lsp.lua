@@ -37,7 +37,8 @@ return function()
 		"prismals",
 		"mdx_analyzer",
 		"astro",
-		"denols",
+		-- "denols",
+		"phpactor",
 	}
 
 	local lsp_names = merge(ensure_installed_lsps, {
@@ -50,18 +51,18 @@ return function()
 	}
 
 	for _, lsp in ipairs(lsp_names) do
+		local capabilities = require("blink.cmp").get_lsp_capabilities()
+		local config = {
+			capabilities = capabilities,
+		}
+		vim.lsp.config(lsp, config)
 		vim.lsp.enable(lsp)
-		-- local capabilities = require("blink.cmp").get_lsp_capabilities()
-		-- local config = {
-		-- 	capabilities = capabilities,
-		-- }
 		-- if lsp == "emmet_language_server" then
 		-- 	-- what the fuck
 		-- 	local filetypes = lspconfig.emmet_language_server.config_def.default_config.filetypes or {}
 		-- 	table.insert(filetypes, "astro")
 		-- 	config["filetypes"] = filetypes
 		-- end
-		-- lspconfig[lsp].setup(config)
 	end
 
 	lspconfig.basedpyright = {

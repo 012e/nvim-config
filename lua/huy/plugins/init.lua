@@ -70,6 +70,7 @@ require("lazy").setup({
 			notification = { window = { winblend = 0 } },
 		},
 	},
+	{ "neovim/nvim-lspconfig" },
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
 	{ "sindrets/diffview.nvim" },
 	{

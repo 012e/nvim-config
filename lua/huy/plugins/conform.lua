@@ -16,6 +16,7 @@ return function()
 			yaml = { "yq" },
 			toml = { "taplo" },
 			css = { "prettierd" },
+			php = { "pretty-php" },
 
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
 			go = { "goimports", "gofmt", stop_after_first = true },
