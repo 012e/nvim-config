@@ -41,7 +41,25 @@ set.ignorecase = true
 set.scrolloff = 10
 set.mouse = "a"
 set.list = false
+set.updatetime = 300
 vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
+vim.opt.autoread = true
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+	command = "if mode() != 'c' | checktime | endif",
+	pattern = "*",
+})
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+	pattern = "*",
+	callback = function()
+		-- Set the highlight group to 'WarningMsg'
+		vim.cmd("echohl WarningMsg")
+		-- Display the message
+		print("File changed on disk. Buffer reloaded.")
+		-- Clear the highlight group
+		vim.cmd("echohl None")
+	end,
+	desc = "Notify when file is changed on disk and reloaded",
+})
 -- }
 
 -- undo {
