@@ -43,6 +43,43 @@ set.mouse = "a"
 set.list = false
 set.updatetime = 300
 vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
+-- }
+
+-- filetype {
+-- The name of the augroup for better management
+-- Ensure the augroup exists and is cleared on startup
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(event)
+		local bufnr = event.buf
+
+		-- Check if the filetype is currently 'sh' or 'lua' (or some other default)
+		-- We only proceed if the filetype hasn't been explicitly set to 'python' yet,
+		-- or if it's currently a generic shell type.
+		local current_ft = vim.bo[bufnr].filetype
+		if current_ft ~= "python" then
+			-- Get the first line of the buffer
+			local lines = vim.api.nvim_buf_get_lines(bufnr, 0, 1, false)
+			local first_line = lines[1] or ""
+
+			-- Custom shebang check for 'uv run --script'
+			if string.match(first_line, "^#!.*-S%s+uv%s+run%s+--script") then
+				vim.bo[bufnr].filetype = "python"
+				-- Stop execution here since we've set the filetype
+				return
+			end
+
+			-- Standard Python shebang check (e.g., #!/usr/bin/env python)
+			if string.match(first_line, "^#!.*/env%s+python") or string.match(first_line, "^#!.*/python[%d%.]*") then
+				vim.bo[bufnr].filetype = "python"
+				-- Stop execution here
+				return
+			end
+		end
+	end,
+})
+-- }
+
+-- autoread {
 vim.opt.autoread = true
 vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
 	command = 'set autoread | au CursorHold * checktime | call feedkeys("lh")',
@@ -71,9 +108,3 @@ vim.opt.undofile = true
 vim.cmd("autocmd BufEnter * set formatoptions-=cro") -- disable auto comment
 vim.cmd("set fcs=eob:\\ ")
 -- }
-
-vim.filetype.add({
-	extension = {
-		http = "http",
-	},
-})
