@@ -120,14 +120,20 @@ return function()
 		},
 		snippets = { preset = "luasnip" },
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer", "copilot" },
+			default = {
+				"lsp",
+				"path",
+				"snippets",
+				"buffer",
+				-- "copilot"
+			},
 			providers = {
-				copilot = {
-					name = "copilot",
-					module = "blink-copilot",
-					score_offset = 100,
-					async = true,
-				},
+				-- copilot = {
+				-- 	name = "copilot",
+				-- 	module = "blink-copilot",
+				-- 	score_offset = 100,
+				-- 	async = true,
+				-- },
 			},
 		},
 		keymap = {

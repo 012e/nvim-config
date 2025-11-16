@@ -41,7 +41,7 @@ set.ignorecase = true
 set.scrolloff = 10
 set.mouse = "a"
 set.list = false
-set.updatetime = 300
+-- set.updatetime = 300
 vim.opt.listchars = { tab = "❯ ", eol = "↲", trail = "-" }
 -- }
 
