@@ -17,16 +17,16 @@ local lazy_opts = {
 
 -- Setup plugins
 require("lazy").setup({
-	{
-		"davidmh/mdx.nvim",
-		config = true,
-		dependencies = { "nvim-treesitter/nvim-treesitter" },
-	},
 	{ "012e/nvimrc", config = {} },
 	{ "akinsho/git-conflict.nvim", version = "*", config = { default_mappings = false } },
 	{ "windwp/nvim-ts-autotag", config = {} },
 	{ "Shatur/neovim-session-manager", config = myconf("session-manager") },
 	{ "HiPhish/rainbow-delimiters.nvim" },
+	{
+		"nemanjamalesija/smart-paste.nvim",
+		event = "VeryLazy",
+		config = true,
+	},
 	-- {
 	-- 	"nvim-flutter/flutter-tools.nvim",
 	-- 	lazy = false,
@@ -72,7 +72,6 @@ require("lazy").setup({
 	},
 	{ "neovim/nvim-lspconfig" },
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
-	{ "sindrets/diffview.nvim" },
 	{
 		"akinsho/bufferline.nvim",
 		dependencies = { "catppuccin/nvim" },
