@@ -32,7 +32,7 @@ return function()
 		"zls",
 		"ruff",
 		"svelte",
-		"basedpyright",
+		"pyrefly",
 		"biome",
 		"prismals",
 		"mdx_analyzer",
