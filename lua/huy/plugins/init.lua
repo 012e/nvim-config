@@ -43,16 +43,6 @@ require("lazy").setup({
 	-- 		fvm = true,
 	-- 	},
 	-- },
-	{
-		"ThePrimeagen/refactoring.nvim",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"nvim-treesitter/nvim-treesitter",
-			"nvim-telescope/telescope.nvim",
-		},
-		lazy = false,
-		config = myconf("refactoring"),
-	},
 	{ "yioneko/nvim-vtsls" },
 	{
 		"dfendr/clipboard-image.nvim",

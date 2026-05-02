@@ -28,7 +28,7 @@ return function()
 		"lua_ls",
 		"rust_analyzer",
 		"tailwindcss",
-		"vtsls",
+		"tsgo",
 		"zls",
 		"ruff",
 		"svelte",

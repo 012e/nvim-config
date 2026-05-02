@@ -1,13 +1,13 @@
 return function()
 	require("conform").setup({
 		formatters_by_ft = {
-			javascript = { "prettierd" },
-			typescript = { "prettierd" },
-			html = { "prettierd", "rustywind" },
+			javascript = { "oxfmt" },
+			typescript = { "oxfmt" },
+			html = { "oxfmt" },
 			rust = { "rustfmt", stop_after_first = true },
 			lua = { "stylua", stop_after_first = true },
-			typescriptreact = { "prettierd", "rustywind" },
-			javascriptreact = { "prettierd", "rustywind" },
+			typescriptreact = { "oxfmt" },
+			javascriptreact = { "oxfmt" },
 			svelte = { "prettierd", "rustywind" },
 			jsonc = { "prettierd" },
 			json = { "jq" },
@@ -15,7 +15,7 @@ return function()
 			just = { "just" },
 			yaml = { "yq" },
 			toml = { "taplo" },
-			css = { "prettierd" },
+			css = { "oxfmt" },
 			php = { "pretty-php" },
 
 			python = { "ruff_fix", "ruff_format", "ruff_organize_imports", stop_after_first = false },
@@ -28,7 +28,4 @@ return function()
 			lsp_fallback = true,
 		},
 	})
-	require("conform").formatters.biome = {
-		args = { "format", "--stdin-file-path", "$FILENAME", "--use-editorconfig", "true" },
-	}
 end
