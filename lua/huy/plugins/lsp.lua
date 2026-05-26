@@ -22,6 +22,7 @@ return function()
 		"tsp_server",
 		"cssls",
 		"elixirls",
+		"jsonls",
 		"emmet_language_server",
 		"gopls",
 		"html",
