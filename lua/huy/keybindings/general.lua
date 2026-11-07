@@ -63,3 +63,5 @@ u.any("<C-Tab>", "<C-^>")
 -- commenting
 vim.keymap.set({ "x", "o" }, "", "gc", { remap = true })
 vim.keymap.set({ "n", "x", "o" }, "", "gcc", { remap = true })
+vim.keymap.set("n", "<C-/>", "gcc", { remap = true, desc = "Toggle line comment" })
+vim.keymap.set("v", "<C-/>", "gc", { remap = true, desc = "Toggle selection comment" })

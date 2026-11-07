@@ -18,7 +18,7 @@ end
 return function()
 	local lspconfig = vim.lsp.config
 	local ensure_installed_lsps = {
-		-- "angularls",
+		"tsc",
 		"tsp_server",
 		"cssls",
 		"elixirls",
@@ -29,7 +29,6 @@ return function()
 		"lua_ls",
 		"rust_analyzer",
 		"tailwindcss",
-		"tsgo",
 		"zls",
 		"ruff",
 		"svelte",
