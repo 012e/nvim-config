@@ -170,6 +170,7 @@ require("lazy").setup({
 			"MunifTanjim/nui.nvim",
 		},
 		config = myconf("neo-tree"),
+		lazy = false,
 	},
 	{ "kylechui/nvim-surround", event = "BufEnter", config = {} },
 	{ "windwp/nvim-autopairs", event = "InsertEnter", config = myconf("autopairs") },

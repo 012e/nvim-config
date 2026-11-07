@@ -7,6 +7,7 @@ return function()
 			mappings = {
 				["p"] = { "toggle_preview", config = { use_float = true } },
 				["w"] = "open",
+				["<C-;>"] = "noop",
 			},
 		},
 		source_selector = {
