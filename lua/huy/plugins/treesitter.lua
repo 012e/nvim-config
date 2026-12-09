@@ -91,12 +91,4 @@ return function()
 			},
 		},
 	})
-
-	-- no-op for parsers that are already installed
-	require("nvim-treesitter").install({
-		"bash", "css", "diff", "dockerfile", "fish", "gitcommit", "go", "html",
-		"java", "javascript", "json", "kotlin", "lua", "markdown", "markdown_inline",
-		"python", "query", "regex", "rust", "sql", "toml", "tsx", "typescript",
-		"vim", "vimdoc", "xml", "yaml",
-	})
 end
