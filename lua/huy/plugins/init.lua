@@ -64,9 +64,12 @@ require("lazy").setup({
 	{ "lewis6991/gitsigns.nvim", config = { signcolumn = false, numhl = true } },
 	{
 		"akinsho/bufferline.nvim",
+		enabled = false, -- replaced by per-split tabs in lua/huy/winbuf.lua
 		dependencies = { "catppuccin/nvim" },
 		config = myconf("bufferline"),
 	},
+	-- Per-tab-page buffer lists (bufferline only shows the current tab's buffers)
+	{ "tiagovla/scope.nvim", lazy = false, opts = {} },
 	{ "folke/trouble.nvim", cmd = "Trouble", config = {} }, -- better looking lsp popups
 	{
 		"kevinhwang91/nvim-hlslens",
@@ -93,7 +96,7 @@ require("lazy").setup({
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
-		config = { silent = true, tmux_integration = false },
+		opts = {}, -- v3: no mux.backend = no multiplexer integration
 	},
 	-- }}}
 	{

@@ -1,7 +1,8 @@
 local u = require("huy.keybindings.utils")
 
-u.n("<C-S-L>", u.cmd("bnext"))
-u.n("<C-S-H>", u.cmd("bprevious"))
+-- Cycle only the current split's buffers (see lua/huy/winbuf.lua)
+u.n("<C-S-L>", function() require("huy.winbuf").cycle(1) end)
+u.n("<C-S-H>", function() require("huy.winbuf").cycle(-1) end)
 u.any("<F11>", u.cmd('lua require("harpoon.mark").toggle_file()'))
 u.any("<C-H>", u.cmd('lua require("harpoon.ui").nav_prev()'))
 u.any("<C-L>", u.cmd('lua require("harpoon.ui").nav_next()'))
