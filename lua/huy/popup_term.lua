@@ -41,9 +41,16 @@ function M.toggle()
 		open_win()
 		-- use a tmux session when tmux is installed, otherwise a plain shell;
 		-- env -u TMUX allows nesting when nvim itself runs inside tmux
-		local cmd = vim.fn.executable("tmux") == 1
-				and { "env", "-u", "TMUX", "tmux", "new-session", "-A", "-s", session, "-c", vim.fn.getcwd() }
-			or { vim.o.shell }
+		local cmd = { vim.o.shell }
+		if vim.fn.executable("tmux") == 1 then
+			-- start-server fails when the tmux server is unusable (e.g. a version mismatch)
+			vim.fn.system({ "env", "-u", "TMUX", "tmux", "start-server" })
+			if vim.v.shell_error == 0 then
+				cmd = { "env", "-u", "TMUX", "tmux", "new-session", "-A", "-s", session, "-c", vim.fn.getcwd() }
+			else
+				vim.notify("popup_term: tmux unavailable, using a plain shell", vim.log.levels.WARN)
+			end
+		end
 		vim.fn.jobstart(cmd, {
 			cwd = vim.fn.getcwd(),
 			term = true,
