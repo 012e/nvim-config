@@ -92,85 +92,11 @@ return function()
 		},
 	})
 
-	-- nvim-treesitter (main) doesn't install parsers by itself and needs the
-	-- tree-sitter CLI to build them. On FileType, install whatever is missing
-	-- (CLI via mason, then the parser) and start highlighting once ready.
-	local ts = require("nvim-treesitter")
-	local notify = function(msg, level)
-		vim.notify("treesitter: " .. msg, level or vim.log.levels.INFO)
-	end
-
-	local function start(buf)
-		if vim.api.nvim_buf_is_valid(buf) and pcall(vim.treesitter.start, buf) then
-			vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-		end
-	end
-
-	local cli_waiters -- callbacks waiting for the CLI install, nil when idle
-	local function with_cli(cb)
-		if vim.fn.executable("tree-sitter") == 1 then
-			return cb()
-		end
-		if cli_waiters then
-			return table.insert(cli_waiters, cb)
-		end
-		local ok, registry = pcall(require, "mason-registry")
-		if not ok then
-			return notify("tree-sitter CLI missing and mason unavailable", vim.log.levels.WARN)
-		end
-		cli_waiters = { cb }
-		notify("installing tree-sitter CLI via mason")
-		registry.refresh(function()
-			registry.get_package("tree-sitter-cli"):install({}, vim.schedule_wrap(function(success, err)
-				local waiters = cli_waiters
-				cli_waiters = nil
-				if not success then
-					return notify("tree-sitter CLI install failed: " .. tostring(err), vim.log.levels.ERROR)
-				end
-				for _, w in ipairs(waiters) do
-					w()
-				end
-			end))
-		end)
-	end
-
-	local available -- set of languages nvim-treesitter can install
-	local pending = {} -- lang -> buffers waiting for that parser
-	vim.api.nvim_create_autocmd("FileType", {
-		group = vim.api.nvim_create_augroup("_ts_auto_install", { clear = true }),
-		callback = function(ev)
-			local lang = vim.treesitter.language.get_lang(ev.match)
-			if not lang then
-				return
-			end
-			if vim.treesitter.language.add(lang) then
-				return start(ev.buf)
-			end
-			if not available then
-				available = {}
-				for _, l in ipairs(ts.get_available()) do
-					available[l] = true
-				end
-			end
-			if not available[lang] then
-				return
-			end
-			if pending[lang] then
-				return table.insert(pending[lang], ev.buf)
-			end
-			pending[lang] = { ev.buf }
-			with_cli(function()
-				ts.install({ lang }):await(vim.schedule_wrap(function(err)
-					local bufs = pending[lang]
-					pending[lang] = nil
-					if err then
-						return notify("installing " .. lang .. " failed: " .. tostring(err), vim.log.levels.ERROR)
-					end
-					for _, b in ipairs(bufs) do
-						start(b)
-					end
-				end))
-			end)
-		end,
+	-- no-op for parsers that are already installed
+	require("nvim-treesitter").install({
+		"bash", "css", "diff", "dockerfile", "fish", "gitcommit", "go", "html",
+		"java", "javascript", "json", "kotlin", "lua", "markdown", "markdown_inline",
+		"python", "query", "regex", "rust", "sql", "toml", "tsx", "typescript",
+		"vim", "vimdoc", "xml", "yaml",
 	})
 end
