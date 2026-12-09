@@ -77,6 +77,16 @@ require("lazy").setup({
 		config = myconf("nvim-hlslens"),
 	},
 
+	{
+		"kevinhwang91/nvim-bqf",
+		ft = "qf",
+		dependencies = {
+			-- Vim glue for `zf` fzf filtering inside the quickfix window (uses system fzf binary)
+			{ "junegunn/fzf", build = function() end },
+		},
+		config = myconf("nvim-bqf"),
+	},
+
 	{ "ThePrimeagen/harpoon", lazy = "VeryLazy" },
 
 	{
