@@ -65,6 +65,24 @@ return function()
 		-- end
 	end
 
+	-- kmp-lsp: Kotlin / Java / Swift (https://github.com/Hessesian/kmp-lsp)
+	-- Binary installed to ~/.local/bin via the project's install.sh
+	vim.lsp.config("kmp_lsp", {
+		cmd = { "kmp-lsp" },
+		filetypes = { "kotlin", "java", "swift" },
+		root_markers = {
+			"settings.gradle.kts",
+			"settings.gradle",
+			"build.gradle.kts",
+			"build.gradle",
+			"pom.xml",
+			"Package.swift",
+			".git",
+		},
+		capabilities = require("blink.cmp").get_lsp_capabilities(),
+	})
+	vim.lsp.enable("kmp_lsp")
+
 	lspconfig.basedpyright = {
 		settings = {
 			basedpyright = {
