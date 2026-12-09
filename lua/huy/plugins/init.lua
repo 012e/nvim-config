@@ -96,7 +96,7 @@ require("lazy").setup({
 	{
 		"mrjones2014/smart-splits.nvim",
 		cmd = { "SmartCursorMoveRight", "SmartCursorMoveLeft", "SmartCursorMoveUp", "SmartCursorMoveDown" },
-		config = { silent = true, tmux_integration = false },
+		opts = {}, -- v3: no mux.backend = no multiplexer integration
 	},
 	-- }}}
 	{
