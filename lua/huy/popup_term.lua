@@ -1,6 +1,7 @@
--- Floating tmux terminal toggled with <C-\>, mirroring `tpop toggle`:
--- an 80%x80% float attached to a per-nvim tmux session that keeps running
--- while hidden. The session is killed when nvim exits.
+-- Floating terminal toggled with <C-\>, a fallback for `tpop toggle` when
+-- nvim is not running inside tmux: an 80%x80% float that keeps running while
+-- hidden. Uses a per-nvim tmux session when tmux is installed (killed when
+-- nvim exits), otherwise a plain shell.
 local M = {}
 
 local session = "nvim-popup-" .. vim.fn.getpid()
@@ -38,8 +39,13 @@ function M.toggle()
 		buf = vim.api.nvim_create_buf(false, true)
 		vim.bo[buf].bufhidden = "hide"
 		open_win()
-		-- env -u TMUX: allow nesting when nvim itself runs inside tmux
-		vim.fn.jobstart({ "env", "-u", "TMUX", "tmux", "new-session", "-A", "-s", session, "-c", vim.fn.getcwd() }, {
+		-- use a tmux session when tmux is installed, otherwise a plain shell;
+		-- env -u TMUX allows nesting when nvim itself runs inside tmux
+		local cmd = vim.fn.executable("tmux") == 1
+				and { "env", "-u", "TMUX", "tmux", "new-session", "-A", "-s", session, "-c", vim.fn.getcwd() }
+			or { vim.o.shell }
+		vim.fn.jobstart(cmd, {
+			cwd = vim.fn.getcwd(),
 			term = true,
 			on_exit = function()
 				vim.schedule(function()
@@ -69,7 +75,9 @@ vim.keymap.set("n", "<C-\\>", M.toggle, { desc = "Toggle popup terminal" })
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
 	callback = function()
-		vim.fn.system({ "tmux", "kill-session", "-t", "=" .. session })
+		if vim.fn.executable("tmux") == 1 then
+			vim.fn.system({ "tmux", "kill-session", "-t", "=" .. session })
+		end
 	end,
 })
 
