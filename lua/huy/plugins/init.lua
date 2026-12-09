@@ -150,6 +150,15 @@ require("lazy").setup({
 		config = myconf("telescope"),
 	},
 	{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+	{
+		"dmtrKovalenko/fff",
+		build = function()
+			-- downloads a prebuilt binary or falls back to cargo build
+			require("fff.download").download_or_build_binary()
+		end,
+		lazy = false, -- the plugin lazy-initialises itself
+		config = myconf("fff"),
+	},
 	-- }}}
 
 	-- core feats {{{
