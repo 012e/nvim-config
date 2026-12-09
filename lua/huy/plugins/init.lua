@@ -145,6 +145,8 @@ require("lazy").setup({
 		"nvim-treesitter/nvim-treesitter",
 		dependencies = "nvim-treesitter/nvim-treesitter-textobjects",
 		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 		config = myconf("treesitter"),
 		init = function()
 			vim.api.nvim_create_autocmd("FileType", {
