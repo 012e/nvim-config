@@ -14,6 +14,8 @@ return function()
 			winbar = true,
 		},
 		filesystem = {
+			group_empty_dirs = true, -- collapse chains of single-child dirs (a/b/c) into one node
+			scan_mode = "deep", -- scan ahead so empty-dir grouping works on first expand
 			components = {
 				harpoon_index = function(config, node, state) -- show harpoon
 					local Marked = require("harpoon.mark")
