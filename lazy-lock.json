@@ -40,6 +40,7 @@
   "nvimrc": { "branch": "main", "commit": "7c5ffc155d45db8963cc39f66423d972cfa9d5db" },
   "oil.nvim": { "branch": "master", "commit": "d3733d933833a0e59b813ecec99341527adf0c28" },
   "plenary.nvim": { "branch": "master", "commit": "74b06c6c75e4eeb3108ec01852001636d85a932b" },
+  "scope.nvim": { "branch": "main", "commit": "d7b7e315975dee119248b818ed6785180b27c1f0" },
   "smart-paste.nvim": { "branch": "main", "commit": "dc70a09bd61266744526557944c5f0b084f0f4f8" },
   "smart-splits.nvim": { "branch": "master", "commit": "6a03b298635205802ee1d390826f02414a13290d" },
   "snacks.nvim": { "branch": "main", "commit": "882c996cf28183f4d63640de0b4c02ec886d01f2" },
