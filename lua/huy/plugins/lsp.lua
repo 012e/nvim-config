@@ -1,24 +1,6 @@
-local function merge(t1, t2)
-	local result = {}
-
-	-- Copy all key-value pairs from the first table
-	for k, v in pairs(t1) do
-		result[k] = v
-	end
-
-	-- Copy all key-value pairs from the second table
-	-- This will overwrite any keys from t1 if they also exist in t2
-	for k, v in pairs(t2) do
-		result[k] = v
-	end
-
-	return result
-end
-
 return function()
 	local lspconfig = vim.lsp.config
 	local ensure_installed_lsps = {
-		"tsc",
 		"tsp_server",
 		"cssls",
 		"elixirls",
@@ -41,8 +23,8 @@ return function()
 		"phpactor",
 	}
 
-	local lsp_names = merge(ensure_installed_lsps, {
-		"mdx_analyzer",
+	local lsp_names = vim.list_extend(vim.deepcopy(ensure_installed_lsps), {
+		"tsrs", -- not in mason: `npm i -g tsrs` (config in lsp/tsrs.lua)
 	})
 
 	local lang_utils = {
