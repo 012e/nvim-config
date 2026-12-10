@@ -20,7 +20,7 @@ require("lazy").setup({
 	{ "012e/nvimrc", config = {} },
 	{ "akinsho/git-conflict.nvim", version = "*", config = { default_mappings = false } },
 	{ "windwp/nvim-ts-autotag", config = {} },
-	{ "Shatur/neovim-session-manager", config = myconf("session-manager") },
+	{ "stevearc/resession.nvim", lazy = false, config = myconf("resession") },
 	-- { "HiPhish/rainbow-delimiters.nvim" },
 	{
 		"nemanjamalesija/smart-paste.nvim",

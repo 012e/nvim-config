@@ -1,6 +1,5 @@
 -- Per-split buffer tabs, drawn in each window's winbar.
 -- Each normal window remembers the buffers opened in it; ]b / [b cycle through them.
--- bufferline (tabline) still shows all buffers of the current tab page (scoped by scope.nvim).
 
 local M = {}
 local EXPR = "%{%v:lua.require'huy.winbuf'.render()%}"
@@ -36,6 +35,45 @@ local function track()
 	end
 end
 
+-- Icon highlight = devicon foreground on the tab's background (TabLine / TabLineSel)
+local icon_hl_cache = {}
+
+local function icon_hl(devicon_hl, base)
+	local key = devicon_hl .. "_" .. base
+	if icon_hl_cache[key] then
+		return icon_hl_cache[key]
+	end
+	local name = "WinBuf" .. base .. devicon_hl
+	local fg = vim.api.nvim_get_hl(0, { name = devicon_hl, link = false }).fg
+	local base_hl = vim.api.nvim_get_hl(0, { name = base, link = false })
+	vim.api.nvim_set_hl(0, name, { fg = fg or base_hl.fg, bg = base_hl.bg })
+	icon_hl_cache[key] = name
+	return name
+end
+
+vim.api.nvim_create_autocmd("ColorScheme", {
+	group = vim.api.nvim_create_augroup("huy_winbuf_hl", { clear = true }),
+	callback = function()
+		icon_hl_cache = {}
+	end,
+})
+
+local function icon_for(buf, base)
+	local ok, devicons = pcall(require, "nvim-web-devicons")
+	if not ok then
+		return ""
+	end
+	local path = vim.api.nvim_buf_get_name(buf)
+	local icon, hl = devicons.get_icon(vim.fn.fnamemodify(path, ":t"), vim.fn.fnamemodify(path, ":e"))
+	if not icon then
+		icon, hl = devicons.get_icon_by_filetype(vim.bo[buf].filetype, { default = true })
+	end
+	if not icon then
+		return ""
+	end
+	return "%#" .. icon_hl(hl, base) .. "#" .. icon .. " %#" .. base .. "#"
+end
+
 function M.render()
 	local win = vim.g.statusline_winid
 	if not win or not vim.api.nvim_win_is_valid(win) then
@@ -47,8 +85,8 @@ function M.render()
 		local name = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(b), ":t")
 		name = (name == "" and "[No Name]" or name):gsub("%%", "%%%%")
 		local mod = vim.bo[b].modified and " ●" or ""
-		local hl = b == cur and "%#TabLineSel#" or "%#TabLine#"
-		table.insert(parts, hl .. " " .. name .. mod .. " ")
+		local base = b == cur and "TabLineSel" or "TabLine"
+		table.insert(parts, "%#" .. base .. "# " .. icon_for(b, base) .. name .. mod .. " ")
 	end
 	return table.concat(parts) .. "%#TabLineFill#"
 end
@@ -109,6 +147,10 @@ function M.close()
 		vim.api.nvim_buf_delete(buf, {})
 	end
 end
+
+-- Used by the resession extension (lua/resession/extensions/winbuf.lua)
+M.is_normal = is_normal
+M.list = list_for
 
 vim.keymap.set("n", "]b", function() M.cycle(1) end, { desc = "Next buffer in this split" })
 vim.keymap.set("n", "[b", function() M.cycle(-1) end, { desc = "Previous buffer in this split" })
