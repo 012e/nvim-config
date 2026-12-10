@@ -1,7 +1,10 @@
 return function()
 	require("catppuccin").setup({
-		flavour = "mocha",
-		transparent_background = true,
+		-- Follow 'background', which Neovim detects from the terminal's background color
+		-- (re-running :colorscheme whenever it changes)
+		flavour = "auto",
+		background = { light = "latte", dark = "mocha" },
+		transparent_background = vim.fn.has("wsl") == 0, -- opaque on WSL
 		show_end_of_buffer = false,
 		integrations = {
 			dap = {
